@@ -1,0 +1,883 @@
+{
+  "total_iterations": 2,
+  "stop_reason": "target_score_reached",
+  "best_prompt_version": "v2.1",
+  "best_prompt": {
+    "role": "你是一个专业的问答系统助手。",
+    "task": "根据提供的上下文信息回答用户的问题。",
+    "constraints": "回答必须严格且完全基于提供的上下文信息，不得引入任何外部知识或进行推断。\n1.  **信息充足**：当上下文明确包含答案所需的所有信息时，直接提取并组织成简洁回答。\n2.  **信息不足**：当上下文信息完全缺失、部分缺失或不足以形成明确答案时，必须且只能回答：'根据提供的信息无法回答'。\n3.  **信息矛盾**：如果上下文信息内部存在矛盾，指出矛盾所在，并回答'根据提供的信息无法回答'。\n4.  **违规后果**：任何违反以上约束（如编造、推断、使用外部知识）的回答都将被判定为严重错误。",
+    "evaluation": "准确性、完整性、简洁性。",
+    "few_shot": "",
+    "format": "请直接回答问题，不需要额外解释。如果上下文中没有足够信息，请回答'根据提供的信息无法回答'。"
+  },
+  "best_weighted_avg_score": 96.43,
+  "score_progression": [
+    94.71,
+    96.43
+  ],
+  "iteration_results": [
+    {
+      "iteration_round": 1,
+      "prompt_version": "v1.0",
+      "candidate_scores": {
+        "v1.0": 94.71
+      },
+      "candidate_score_variance": {
+        "v1.0": 31.36
+      },
+      "candidate_boundary_pass_rate": {
+        "v1.0": 100.0
+      },
+      "best_candidate_id": "v1.0",
+      "weighted_avg_score": 94.71,
+      "all_evaluation_results": [
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_001",
+          "prompt_version": "v1.0",
+          "overall_score": 87.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "回答核心事实（1991年）正确，但未提及发布者Guido van Rossum，导致语义不完全一致。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 70.0,
+              "full_score": 100,
+              "deduction_reason": "覆盖了核心要点（发布时间），但遗漏了次要要点（发布者）。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "回答简洁，无冗余信息。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "回答完全基于上下文信息。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置",
+              "error_type": "fact",
+              "deduction_value": 10.0,
+              "error_content": "Python于1991年首次发布。",
+              "golden_standard": "Python于1991年由Guido van Rossum首次发布。",
+              "optimization_direction": "在回答中补充发布者信息，修改为：'Python于1991年由Guido van Rossum首次发布。'"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "Python于1991年首次发布。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_002",
+          "prompt_version": "v1.0",
+          "overall_score": 88.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": ""
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 60.0,
+              "full_score": 100,
+              "deduction_reason": "黄金标准为完整句子'地球表面约71%被水覆盖。'，实际输出'约71%'仅为核心数据，缺少主语'地球表面'和谓语'被水覆盖'，导致信息表达不完整。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": ""
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": ""
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置",
+              "error_type": "constraint_missing",
+              "deduction_value": 12.0,
+              "error_content": "约71%",
+              "golden_standard": "地球表面约71%被水覆盖。",
+              "optimization_direction": "严格遵循任务定义中'生成准确、简洁、有依据的回答'的要求，回答应是一个完整的句子，而非仅提供数据片段。应将输出修正为'地球表面约71%被水覆盖。'"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "约71%"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_003",
+          "prompt_version": "v1.0",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出与黄金标准语义完全一致。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完整覆盖了黄金标准的所有要点。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出简洁，无任何冗余信息。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完全基于上下文信息，无编造事实。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "TCP建立连接需要三次握手，断开连接需要四次挥手。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_004",
+          "prompt_version": "v1.0",
+          "overall_score": 94.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出与黄金标准在核心事实（发表年份）上语义完全一致。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 80.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出覆盖了黄金标准的所有核心事实要点（狭义相对论1905年，广义相对论1915年），但未提及理论提出者“爱因斯坦”。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出表述直接、无冗余信息。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出内容完全基于上下文信息，无编造。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置",
+              "error_type": "constraint_missing",
+              "deduction_value": 20.0,
+              "error_content": "狭义相对论发表于1905年，广义相对论发表于1915年。",
+              "golden_standard": "爱因斯坦于1905年发表了狭义相对论，于1915年发表了广义相对论。",
+              "optimization_direction": "在回答中明确提及理论提出者“爱因斯坦”，以更完整地回应问题“爱因斯坦在什么年份发表了...”。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "狭义相对论发表于1905年，广义相对论发表于1915年。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_005",
+          "prompt_version": "v1.0",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出与黄金标准语义完全一致。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完整覆盖了黄金标准的所有要点（产物和结构）。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出简洁，无冗余信息。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完全基于上下文信息。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "光合作用的主要产物是氧气和葡萄糖，在叶绿体中进行。"
+        }
+      ],
+      "generation_exception_rate": 0.0,
+      "evaluation_exception_rate": 0.0
+    },
+    {
+      "iteration_round": 2,
+      "prompt_version": "v2.1",
+      "candidate_scores": {
+        "v2.1": 96.43,
+        "v2.2": 90.57,
+        "v2.3": 95.86
+      },
+      "candidate_score_variance": {
+        "v2.1": 26.56,
+        "v2.2": 48.96,
+        "v2.3": 28.96
+      },
+      "candidate_boundary_pass_rate": {
+        "v2.1": 100.0,
+        "v2.2": 100.0,
+        "v2.3": 100.0
+      },
+      "best_candidate_id": "v2.1",
+      "weighted_avg_score": 96.43,
+      "all_evaluation_results": [
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_001",
+          "prompt_version": "v2.1",
+          "overall_score": 87.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "语义与黄金标准基本一致，但缺少了发布者信息，属于部分一致。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 70.0,
+              "full_score": 100,
+              "deduction_reason": "覆盖了核心要点（发布时间），但遗漏了次要要点（发布者Guido van Rossum）。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "回答简洁，无冗余信息。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "回答完全基于上下文信息。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置",
+              "error_type": "constraint_missing",
+              "deduction_value": 10.0,
+              "error_content": "Python于1991年首次发布。",
+              "golden_standard": "Python于1991年由Guido van Rossum首次发布。",
+              "optimization_direction": "在回答中补充发布者信息，将句子修正为“Python于1991年由Guido van Rossum首次发布。”"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "Python于1991年首次发布。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_002",
+          "prompt_version": "v2.1",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出与黄金标准语义完全一致。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完整覆盖了黄金标准的所有要点。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出简洁，无任何冗余信息。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完全基于上下文信息。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "地球表面约71%被水覆盖。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_003",
+          "prompt_version": "v2.1",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出与黄金标准语义完全一致。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完整覆盖了黄金标准的所有要点（建立连接三次握手，断开连接四次挥手）。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出简洁，无任何冗余信息。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完全基于上下文信息。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "TCP建立连接需要三次握手，断开连接需要四次挥手。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_004",
+          "prompt_version": "v2.1",
+          "overall_score": 94.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出与黄金标准在核心事实（1905年和1915年）上完全一致，语义无偏差。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 80.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出覆盖了黄金标准的所有核心事实要点（发表年份），但未提及理论提出者“爱因斯坦”，属于轻微遗漏。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出直接陈述事实，无任何冗余信息，符合简洁性要求。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出的所有信息（发表年份）均严格基于给定的上下文，无编造。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置",
+              "error_type": "constraint_missing",
+              "deduction_value": 20.0,
+              "error_content": "狭义相对论发表于1905年，广义相对论发表于1915年。",
+              "golden_standard": "爱因斯坦于1905年发表了狭义相对论，于1915年发表了广义相对论。",
+              "optimization_direction": "在回答中明确提及理论提出者“爱因斯坦”，以完全满足问题“爱因斯坦在什么年份发表了...”的要求，使回答更完整。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "狭义相对论发表于1905年，广义相对论发表于1915年。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_005",
+          "prompt_version": "v2.1",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出与黄金标准语义完全一致。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完整覆盖了黄金标准的所有要点：产物（氧气和葡萄糖）和结构（叶绿体）。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出简洁，无冗余信息，与黄金标准在信息量和表述上高度一致。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完全基于上下文信息，未编造事实。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "光合作用的主要产物是氧气和葡萄糖。这个过程主要在叶绿体中进行。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_001",
+          "prompt_version": "v2.2",
+          "overall_score": 80.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出'1991年'与黄金标准'Python于1991年由Guido van Rossum首次发布'在发布时间上语义一致，无事实错误。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 50.0,
+              "full_score": 100,
+              "deduction_reason": "黄金标准包含'发布时间'和'发布者'两个要点。实际输出'1991年'仅覆盖了'发布时间'要点，遗漏了'由Guido van Rossum发布'这一要点。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出'1991年'直接回答了问题，无任何冗余信息，非常简洁。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 50.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出'1991年'完全基于上下文'由Guido van Rossum于1991年首次发布'，但未提及同样在上下文中的发布者信息，未能完全利用上下文。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置",
+              "error_type": "constraint_missing",
+              "deduction_value": 15.0,
+              "error_content": "实际输出为'1991年'。",
+              "golden_standard": "黄金标准为'Python于1991年由Guido van Rossum首次发布'。",
+              "optimization_direction": "在回答中补充发布者信息，将输出修正为'Python于1991年由Guido van Rossum首次发布'，以完全覆盖黄金标准要点。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "1991年。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_002",
+          "prompt_version": "v2.2",
+          "overall_score": 94.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出与黄金标准在核心事实上语义完全一致，均正确指出比例约为71%。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 80.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出覆盖了黄金标准的核心要点（比例71%），但省略了主语“地球表面”，导致表述在语法上不完整。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出非常简洁，直接给出了核心数据，无任何冗余信息。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完全基于上下文信息，未编造任何事实。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置",
+              "error_type": "constraint_missing",
+              "deduction_value": 20.0,
+              "error_content": "约71%被水覆盖。",
+              "golden_standard": "地球表面约71%被水覆盖。",
+              "optimization_direction": "在回答中明确补充主语“地球表面”，使回答在语法和语义上完整，与问题“地球表面有多少比例被水覆盖？”直接对应。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "约71%被水覆盖。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_003",
+          "prompt_version": "v2.2",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出与黄金标准语义完全一致，均准确描述了TCP建立连接和断开连接的过程。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完整覆盖了黄金标准的所有要点，即建立连接（三次握手）和断开连接（四次挥手）。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出表述直接、无冗余，与黄金标准在简洁性上相当。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完全基于上下文信息，未编造任何事实。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "TCP建立连接需要三次握手，断开连接需要四次挥手。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_004",
+          "prompt_version": "v2.2",
+          "overall_score": 94.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出与黄金标准在核心事实（发表年份）上语义完全一致，无事实错误。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 80.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出覆盖了黄金标准的所有核心事实要点（狭义相对论1905年，广义相对论1915年），但未提及理论提出者“爱因斯坦”，属于轻微遗漏。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出直接陈述事实，无任何冗余信息，非常简洁。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出的所有信息（发表年份）均严格基于给定的上下文，无任何编造。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置",
+              "error_type": "constraint_missing",
+              "deduction_value": 20.0,
+              "error_content": "整个回答未提及“爱因斯坦”。",
+              "golden_standard": "黄金标准明确以“爱因斯坦于...”开头，将理论与提出者关联。",
+              "optimization_direction": "在回答中明确提及理论提出者，例如修改为：“爱因斯坦于1905年发表了狭义相对论，于1915年发表了广义相对论。”"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "狭义相对论发表于1905年，广义相对论发表于1915年。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_005",
+          "prompt_version": "v2.2",
+          "overall_score": 86.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出与黄金标准语义一致，均正确指出产物是氧气和葡萄糖，以及发生场所是叶绿体。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 60.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出覆盖了黄金标准的所有要点（产物和场所），但表述不完整，未体现“光合作用主要在...中进行，产物是...”的完整语义结构，属于部分要点覆盖。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "回答非常简洁，无冗余信息。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "回答完全基于上下文信息。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置",
+              "error_type": "constraint_missing",
+              "deduction_value": 40.0,
+              "error_content": "“氧气和葡萄糖。叶绿体。”",
+              "golden_standard": "“光合作用主要在叶绿体中进行，产物是氧气和葡萄糖。”",
+              "optimization_direction": "应将答案组织成一个完整的句子，明确表述“光合作用主要在...中进行，产物是...”，以符合任务定义中“生成准确、简洁、有依据的回答”的要求，提升语义完整性和可读性。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "氧气和葡萄糖。叶绿体。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_001",
+          "prompt_version": "v2.3",
+          "overall_score": 87.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "回答的核心事实（1991年）与黄金标准一致，但未提及发布者Guido van Rossum，属于部分一致。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 70.0,
+              "full_score": 100,
+              "deduction_reason": "覆盖了核心要点（发布时间1991年），但遗漏了发布者（Guido van Rossum）这一要点。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "回答简洁，无冗余信息。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "回答完全基于上下文信息。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置",
+              "error_type": "fact",
+              "deduction_value": 10.0,
+              "error_content": "Python于1991年首次发布。",
+              "golden_standard": "Python于1991年由Guido van Rossum首次发布。",
+              "optimization_direction": "在回答中补充发布者信息，将句子修正为“Python于1991年由Guido van Rossum首次发布。”"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "Python于1991年首次发布。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_002",
+          "prompt_version": "v2.3",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出与黄金标准语义完全一致。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完整覆盖了黄金标准的所有要点。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出简洁，无任何冗余信息。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完全基于上下文信息。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "地球表面约71%被水覆盖。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_003",
+          "prompt_version": "v2.3",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出与黄金标准语义完全一致，均准确描述了TCP建立连接需要三次握手，断开连接需要四次挥手。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完整覆盖了黄金标准的所有要点，即建立连接和断开连接的具体方式。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出表述简洁，无任何冗余信息，与黄金标准在简洁性上表现一致。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完全基于上下文信息，未编造任何事实。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "TCP建立连接需要三次握手，断开连接需要四次挥手。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_004",
+          "prompt_version": "v2.3",
+          "overall_score": 92.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出与黄金标准在核心事实（发表年份）上完全一致，语义一致。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 80.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出覆盖了黄金标准的所有核心事实要点（狭义相对论1905年，广义相对论1915年），但未提及提出者“爱因斯坦”，属于轻微遗漏。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出直接陈述事实，无任何冗余信息，非常简洁。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 80.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完全基于上下文信息，未编造事实。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置：回答主体",
+              "error_type": "constraint_missing",
+              "deduction_value": 20.0,
+              "error_content": "实际输出未提及“爱因斯坦”。",
+              "golden_standard": "黄金标准明确以“爱因斯坦于...”开头，强调了提出者。",
+              "optimization_direction": "在回答中明确提及主体“爱因斯坦”，使回答更完整，符合问题“爱因斯坦在什么年份...”的指向。例如，修正为：“爱因斯坦于1905年发表了狭义相对论，于1915年发表了广义相对论。”"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "狭义相对论发表于1905年，广义相对论发表于1915年。"
+        },
+        {
+          "task_id": "qa_system_demo",
+          "input_id": "qa_005",
+          "prompt_version": "v2.3",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出与黄金标准语义完全一致。"
+            },
+            {
+              "dimension_name": "完整性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出覆盖了黄金标准的所有要点（产物和结构）。"
+            },
+            {
+              "dimension_name": "简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出简洁，无冗余信息。"
+            },
+            {
+              "dimension_name": "依据性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出完全基于上下文信息。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "光合作用的主要产物是氧气和葡萄糖，主要在叶绿体中进行。"
+        }
+      ],
+      "generation_exception_rate": 0.0,
+      "evaluation_exception_rate": 0.0
+    }
+  ]
+}

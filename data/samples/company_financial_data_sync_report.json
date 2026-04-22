@@ -1,0 +1,75 @@
+{
+  "updated_companies": [],
+  "missing_company_in_data": [],
+  "extraction_empty": [
+    {
+      "stock_code": "000070.SZ",
+      "input_id": "case_001"
+    },
+    {
+      "stock_code": "300559.SZ",
+      "input_id": "case_002"
+    },
+    {
+      "stock_code": "002155.SZ",
+      "input_id": "case_003"
+    },
+    {
+      "stock_code": "603187.SH",
+      "input_id": "case_004"
+    },
+    {
+      "stock_code": "603119.SH",
+      "input_id": "case_005"
+    },
+    {
+      "stock_code": "301188.SZ",
+      "input_id": "case_006"
+    },
+    {
+      "stock_code": "837006.BJ",
+      "input_id": "case_007"
+    },
+    {
+      "stock_code": "603027.SH",
+      "input_id": "case_008"
+    },
+    {
+      "stock_code": "873806.BJ",
+      "input_id": "case_009"
+    },
+    {
+      "stock_code": "600988.SH",
+      "input_id": "case_010"
+    },
+    {
+      "stock_code": "605020.SH",
+      "input_id": "case_011"
+    },
+    {
+      "stock_code": "300746.SZ",
+      "input_id": "case_012"
+    },
+    {
+      "stock_code": "600773.SH",
+      "input_id": "val_001"
+    },
+    {
+      "stock_code": "002871.SZ",
+      "input_id": "val_002"
+    },
+    {
+      "stock_code": "870199.BJ",
+      "input_id": "val_003"
+    },
+    {
+      "stock_code": "300486.SZ",
+      "input_id": "val_004"
+    },
+    {
+      "stock_code": "600377.SH",
+      "input_id": "val_005"
+    }
+  ],
+  "field_updates": []
+}

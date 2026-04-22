@@ -1,0 +1,23 @@
+{
+  "root_cause_analysis": "基于结构化评估结果，本轮迭代的核心问题根因分析如下：\n1.  **问题模块**：`[CONSTRAINTS]` 模块是主要问题模块。`[FEW_SHOT]` 模块为次要问题模块（当前为空）。\n2.  **问题本质**：\n    *   **Top1 错误 (constraint_missing, 权重32.0)**：`[CONSTRAINTS]` 模块中的约束过于笼统（“回答必须基于上下文信息，不得编造事实”），缺乏对边界情况、违规后果和具体操作指南的明确界定。这导致模型在面对上下文信息不足、模糊或矛盾时，行为不可预测，容易产生事实性错误或违反约束。\n    *   **Top2 错误 (fact, 权重10.0)**：此错误是约束缺失的直接后果。由于缺乏对“如何基于上下文”和“如何处理信息不足”的硬性规则，模型可能过度推断或错误关联信息，导致事实性错误。\n3.  **优化优先级**：\n    *   **P0 (最高)**：强化 `[CONSTRAINTS]` 模块，针对 `constraint_missing` 错误，补充边界处理规则和违规后果。\n    *   **P1 (高)**：优化 `[FEW_SHOT]` 模块，针对 `fact` 错误，通过示例展示如何严格遵守约束，避免事实性错误。\n    *   **P2 (中)**：保持其他模块（ROLE, TASK, EVALUATION, FORMAT）不变，确保核心能力不退化。",
+  "candidates_detail": [
+    {
+      "candidate_id": "candidate_1",
+      "optimization_strategy": "约束增强策略",
+      "target_errors": "constraint_missing",
+      "optimization_explanation": "**修改模块**：`[CONSTRAINTS]`\n**策略应用**：采用“约束增强策略”，针对高频错误 `constraint_missing`。\n**具体修改**：将原有笼统约束拆解为4条明确的硬性规则：(1)严格基于上下文，(2)定义“信息不足”的明确处理方式（强制使用指定语句），(3)定义“信息矛盾”的处理方式，(4)明确违规后果。\n**预期效果**：通过细化规则，强制模型在边界情况下执行标准化操作，大幅减少因约束模糊导致的 `constraint_missing` 错误，并间接降低因模型“自由发挥”引发的 `fact` 错误。"
+    },
+    {
+      "candidate_id": "candidate_2",
+      "optimization_strategy": "约束增强策略 + 示例优化策略",
+      "target_errors": "constraint_missing, fact",
+      "optimization_explanation": "**修改模块**：`[CONSTRAINTS]` 和 `[FEW_SHOT]`\n**策略组合**：主策略为“约束增强策略”以解决 `constraint_missing`，辅以“示例优化策略”以解决 `fact` 错误。\n**具体修改**：\n1.  `[CONSTRAINTS]`：强化约束，明确“信息不足”的多种情形（缺失、模糊、矛盾）及统一处理方式，并声明违规后果。\n2.  `[FEW_SHOT]`：新增三个示例，分别展示“信息充足”、“信息不足”、“信息矛盾”三种场景下模型应遵循的约束和产生的正确输出，并在后两个示例中明确指出了需要规避的错误（即可能导致 `fact` 错误的行为）。\n**预期效果**：通过“规则+示例”的双重引导，使模型更深刻地理解约束的边界，学会在复杂场景下严格遵守规则，从而同时降低 `constraint_missing` 和 `fact` 两类错误的发生率。"
+    },
+    {
+      "candidate_id": "candidate_3",
+      "optimization_strategy": "最小化修改策略",
+      "target_errors": "constraint_missing",
+      "optimization_explanation": "**修改模块**：`[CONSTRAINTS]`\n**策略应用**：采用“最小化修改策略”，仅针对最高优先级的 `constraint_missing` 错误进行最聚焦的修改。\n**具体修改**：在原有约束语句后，增加一条最核心、最明确的补充约束：“如果上下文信息不足以回答问题，你必须回答'根据提供的信息无法回答'。这是硬性要求。” 此修改直接链接了 `[CONSTRAINTS]` 模块和 `[FORMAT]` 模块中关于“无法回答”的指令，并将其强化为“硬性要求”。\n**预期效果**：以最小的改动，精准地弥补原Prompt在“信息不足”处理规则上的缺失，旨在显著减少因此导致的 `constraint_missing` 错误。其他所有模块保持不变，最大程度保留历史最佳版本（v1.0）的其他有效能力，避免因大范围修改引发不可预知的能力退化。"
+    }
+  ]
+}

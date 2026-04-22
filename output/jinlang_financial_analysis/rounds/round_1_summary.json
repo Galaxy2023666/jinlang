@@ -1,0 +1,69 @@
+{
+  "round": 1,
+  "prompt_version": "v1.0",
+  "weighted_avg_score": 69.29,
+  "best_candidate_id": "v1.0",
+  "candidate_scores": {
+    "v1.0": 69.29
+  },
+  "candidate_score_variance": {
+    "v1.0": 32.33
+  },
+  "candidate_boundary_pass_rate": {
+    "v1.0": 0.0
+  },
+  "generation_exception_rate": 0.0,
+  "evaluation_exception_rate": 0.0,
+  "candidates": [
+    {
+      "version": "v1.0",
+      "prompt_file": "rounds/v1.0/prompt.json",
+      "is_best": true,
+      "cases_file": "rounds/v1.0/cases_output.json"
+    }
+  ],
+  "optimizer": {},
+  "resampling": {
+    "enabled": true,
+    "train_ids": [
+      "case_010",
+      "case_007",
+      "case_009",
+      "case_003",
+      "case_011",
+      "case_006",
+      "case_008",
+      "case_002",
+      "case_012"
+    ],
+    "val_ids": [
+      "case_005",
+      "case_004",
+      "case_001"
+    ],
+    "train_count": 9,
+    "val_count": 3,
+    "rolling_val_score": 75.58,
+    "rolling_val_details": [
+      {
+        "input_id": "case_005",
+        "sample_type": "normal",
+        "score": 78.0,
+        "exception": ""
+      },
+      {
+        "input_id": "case_004",
+        "sample_type": "normal",
+        "score": 76.5,
+        "exception": ""
+      },
+      {
+        "input_id": "case_001",
+        "sample_type": "hard",
+        "score": 72.25,
+        "exception": ""
+      }
+    ],
+    "train_val_gap": -6.29
+  }
+}

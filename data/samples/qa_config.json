@@ -1,0 +1,73 @@
+{
+  "task_id": "qa_system_demo",
+  "task_definition": "根据给定的问题和上下文信息，生成准确、简洁、有依据的回答。",
+  "initial_prompt": {
+    "role": "你是一个专业的问答系统助手。",
+    "task": "根据提供的上下文信息回答用户的问题。",
+    "constraints": "回答必须基于上下文信息，不得编造事实。",
+    "evaluation": "准确性、完整性、简洁性。",
+    "few_shot": "",
+    "format": "请直接回答问题，不需要额外解释。如果上下文中没有足够信息，请回答'根据提供的信息无法回答'。"
+  },
+  "rubric_config": {
+    "dimensions": [
+      {
+        "dimension_name": "准确性",
+        "weight": 0.4,
+        "full_score": 100,
+        "scoring_rules": "回答与黄金标准语义一致得100分；部分一致得50-80分；完全不一致得0-49分"
+      },
+      {
+        "dimension_name": "完整性",
+        "weight": 0.3,
+        "full_score": 100,
+        "scoring_rules": "覆盖黄金标准所有要点得80-100分；覆盖部分要点得40-79分；严重遗漏得0-39分"
+      },
+      {
+        "dimension_name": "简洁性",
+        "weight": 0.2,
+        "full_score": 100,
+        "scoring_rules": "回答简洁无冗余得80-100分；有少量冗余得50-79分；大量冗余得0-49分"
+      },
+      {
+        "dimension_name": "依据性",
+        "weight": 0.1,
+        "full_score": 100,
+        "scoring_rules": "完全基于上下文得80-100分；部分基于上下文得40-79分；编造事实得0分"
+      }
+    ],
+    "critique_requirements": "每个扣分项必须对应具体的生成内容片段和黄金标准对照片段"
+  },
+  "input_data": [
+    {
+      "input_id": "qa_001",
+      "input_content": "上下文：Python是一种广泛使用的高级编程语言，由Guido van Rossum于1991年首次发布。Python以简洁优雅的语法著称，支持多种编程范式。\n问题：Python是什么时候首次发布的？",
+      "sample_type": "normal",
+      "golden_output": "Python于1991年由Guido van Rossum首次发布。"
+    },
+    {
+      "input_id": "qa_002",
+      "input_content": "上下文：地球是太阳系中从内到外第三颗行星，距太阳约1.5亿公里。地球的表面积约5.1亿平方公里，其中约71%被水覆盖。\n问题：地球表面有多少比例被水覆盖？",
+      "sample_type": "normal",
+      "golden_output": "地球表面约71%被水覆盖。"
+    },
+    {
+      "input_id": "qa_003",
+      "input_content": "上下文：TCP（传输控制协议）是互联网的基础通信协议之一。它提供可靠的、面向连接的字节流传输服务。TCP通过三次握手建立连接，通过四次挥手断开连接。\n问题：TCP建立连接需要几次握手？断开连接呢？",
+      "sample_type": "normal",
+      "golden_output": "TCP通过三次握手建立连接，通过四次挥手断开连接。"
+    },
+    {
+      "input_id": "qa_004",
+      "input_content": "上下文：相对论是爱因斯坦提出的物理学理论，分为狭义相对论和广义相对论。狭义相对论发表于1905年，广义相对论发表于1915年。\n问题：爱因斯坦在什么年份发表了狭义相对论和广义相对论？",
+      "sample_type": "hard",
+      "golden_output": "爱因斯坦于1905年发表了狭义相对论，于1915年发表了广义相对论。"
+    },
+    {
+      "input_id": "qa_005",
+      "input_content": "上下文：光合作用是植物利用光能将二氧化碳和水转化为有机物的过程。这个过程主要在叶绿体中进行，产生氧气和葡萄糖。\n问题：光合作用的主要产物是什么？在什么结构中进行？",
+      "sample_type": "boundary",
+      "golden_output": "光合作用主要在叶绿体中进行，产物是氧气和葡萄糖。"
+    }
+  ]
+}

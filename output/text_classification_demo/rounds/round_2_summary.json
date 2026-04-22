@@ -1,0 +1,63 @@
+{
+  "round": 2,
+  "prompt_version": "v2.2",
+  "weighted_avg_score": 87.0,
+  "best_candidate_id": "v2.2",
+  "candidate_scores": {
+    "v2.1": 86.64,
+    "v2.2": 87.0,
+    "v2.3": 80.93
+  },
+  "candidate_score_variance": {
+    "v2.1": 323.14,
+    "v2.2": 331.24,
+    "v2.3": 480.84
+  },
+  "candidate_boundary_pass_rate": {
+    "v2.1": 80.0,
+    "v2.2": 80.0,
+    "v2.3": 60.0
+  },
+  "generation_exception_rate": 0.0,
+  "evaluation_exception_rate": 0.0,
+  "candidates": [
+    {
+      "version": "v2.1",
+      "prompt_file": "rounds/v2.1/prompt.json",
+      "is_best": false
+    },
+    {
+      "version": "v2.2",
+      "prompt_file": "rounds/v2.2/prompt.json",
+      "is_best": true
+    },
+    {
+      "version": "v2.3",
+      "prompt_file": "rounds/v2.3/prompt.json",
+      "is_best": false
+    }
+  ],
+  "optimizer": {
+    "root_cause_analysis": "基于结构化评估结果，当前Prompt（v2.0）的主要问题根因如下：\n1.  **问题模块**：`[FEW_SHOT]`模块。\n2.  **问题本质**：该模块为空，导致模型在推理时缺乏具体、可参考的示例。这是导致`fact`（事实/准确性）和`logic`（逻辑/推理）两类高频错误（权重均为40.0）的直接原因。模型在没有示例引导的情况下，可能对“正面”、“负面”、“中性”的边界判断不准，或生成的理由逻辑不充分、与分类结果不一致。\n3.  **优化优先级**：最高。必须立即在`[FEW_SHOT]`模块中补充高质量、覆盖典型场景的示例，以直接解决Top2高频错误（fact, logic）。其他模块（ROLE, TASK, CONSTRAINTS, EVALUATION, FORMAT）在当前评估中未显示问题，应完全保留以维持任务定义的稳定性。",
+    "candidates_detail": [
+      {
+        "candidate_id": "candidate_1",
+        "optimization_strategy": "示例优化策略",
+        "target_errors": "fact, logic",
+        "optimization_explanation": "**修改模块**：`[FEW_SHOT]`。\n**使用策略**：示例优化策略。针对`fact`和`logic`错误，补充了三个覆盖不同情感类别（正面、负面、中性）的清晰示例。每个示例都包含典型输入、标准输出格式，并在`reason`字段中示范了如何从文本中提取关键情感线索（如褒义词、问题描述、客观事实）来支撑分类结论，从而直接提升分类准确性和理由的逻辑性。"
+      },
+      {
+        "candidate_id": "candidate_2",
+        "optimization_strategy": "示例优化策略 + 约束细化策略",
+        "target_errors": "fact, logic",
+        "optimization_explanation": "**修改模块**：`[CONSTRAINTS]`和`[FEW_SHOT]`。\n**使用策略**：组合策略。1. 在`[CONSTRAINTS]`中细化了三类情感的定义，为模型提供更清晰的判断标准。2. 在`[FEW_SHOT]`中，示例设计更具针对性：示例2展示了如何处理带有轻微优点但整体负面的评论（针对`logic`错误）；示例3强调了避免对纯事实陈述进行情感过度推断（针对`fact`错误）。两者结合，旨在从规则和示例两方面共同提升事实判断和逻辑推理的准确性。"
+      },
+      {
+        "candidate_id": "candidate_3",
+        "optimization_strategy": "最小化修改策略",
+        "target_errors": "fact",
+        "optimization_explanation": "**修改模块**：`[EVALUATION]`和`[FEW_SHOT]`。\n**使用策略**：最小化修改策略，聚焦于Top1错误类型`fact`（权重40.0）。1. 在`[EVALUATION]`中增加了对理由的具体要求（“必须直接引用或紧密对应评论中的具体词语”），强制模型将推理锚定在文本事实上。2. 在`[FEW_SHOT]`中，三个示例均重点展示如何基于文本证据（直接引述、明确的情感词、具体事实+感受）进行分类，旨在最直接地纠正事实判断错误，提升分类的准确性。"
+      }
+    ]
+  }
+}

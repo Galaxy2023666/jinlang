@@ -1,0 +1,109 @@
+{
+  "round": 5,
+  "prompt_version": "v6.0",
+  "weighted_avg_score": 73.35,
+  "best_candidate_id": "v5.2",
+  "candidate_scores": {
+    "v5.1": 72.79,
+    "v5.2": 73.35,
+    "v5.3": 72.62
+  },
+  "candidate_score_variance": {
+    "v5.1": 20.25,
+    "v5.2": 27.26,
+    "v5.3": 23.85
+  },
+  "candidate_boundary_pass_rate": {
+    "v5.1": 0.0,
+    "v5.2": 11.11,
+    "v5.3": 11.11
+  },
+  "generation_exception_rate": 0.0,
+  "evaluation_exception_rate": 0.0,
+  "candidates": [
+    {
+      "version": "v5.1",
+      "prompt_file": "rounds/v5.1/prompt.json",
+      "is_best": false,
+      "cases_file": "rounds/v5.1/cases_output.json"
+    },
+    {
+      "version": "v5.2",
+      "prompt_file": "rounds/v5.2/prompt.json",
+      "is_best": true,
+      "cases_file": "rounds/v5.2/cases_output.json"
+    },
+    {
+      "version": "v5.3",
+      "prompt_file": "rounds/v5.3/prompt.json",
+      "is_best": false,
+      "cases_file": "rounds/v5.3/cases_output.json"
+    }
+  ],
+  "optimizer": {
+    "root_cause_analysis": "基于历史迭代轨迹和本轮高频错误分析，核心问题如下：\n1.  **问题模块与本质**：`constraint_missing`（权重1071.0）是首要且持续存在的根因错误。这表明模型在生成分析时，未能严格遵守`[CONSTRAINTS]`模块中定义的硬性规则，特别是内容边界、风险合规措辞、分析维度的完整性等方面，导致输出内容超出允许范围或缺失关键分析点。\n2.  **问题模块与本质**：`logic`（权重195.0）是次要但同样持续存在的错误。这表明模型在从数据到结论的推理链条上存在跳跃、不连贯或因果关系不明确的问题，影响了分析的专业性和可信度。\n3.  **优化优先级**：\n    - **最高优先级（P0）**：强化`[CONSTRAINTS]`模块的约束力与可执行性，通过增加具体示例、明确违规后果、细化边界条件来根治`constraint_missing`。\n    - **高优先级（P1）**：在`[CONSTRAINTS]`或`[FEW_SHOT]`模块中，补充逻辑推理的规范要求或示例，以改善`logic`错误。\n    - **低优先级（P2）**：`accuracy`错误权重较低，可能源于数据引用不精确，可通过在`[CONSTRAINTS]`中强调数据来源和引用规范进行附带优化。\n4.  **历史教训**：从v3.1到v4.1分数下降0.6分，表明上一轮优化可能未精准击中核心错误或引入了副作用。本轮应采用更聚焦、更具体的模块化修改，避免大范围改写。",
+    "candidates_detail": [
+      {
+        "candidate_id": "candidate_1",
+        "optimization_strategy": "约束增强策略 + 最小化修改策略",
+        "target_errors": "constraint_missing, logic",
+        "optimization_explanation": "**修改模块**：`[CONSTRAINTS]`。**策略应用**：采用约束增强策略，针对`constraint_missing`错误，在原有约束1、2、3条中分别增加了明确的**违规后果**声明（如“必须明确声明”、“禁止使用”），并将逻辑要求（针对`logic`错误）内嵌到第3条的结构化分析要求中，明确“数据->指标->关联分析”的三步逻辑。**针对错误**：直接针对Top1的`constraint_missing`和Top2的`logic`错误。**预期效果**：通过强调违规后果，迫使模型更严格地遵守内容边界和措辞规范；通过细化分析逻辑步骤，提升推理的连贯性和深度，减少逻辑跳跃。"
+      },
+      {
+        "candidate_id": "candidate_2",
+        "optimization_strategy": "示例优化策略",
+        "target_errors": "constraint_missing, logic, accuracy",
+        "optimization_explanation": "**修改模块**：`[FEW_SHOT]`。**策略应用**：采用示例优化策略，针对`constraint_missing`和`logic`错误，新增了两个示例。示例1展示了如何正确应用所有约束（使用具体数据、审慎措辞、完整逻辑链）。示例2通过“错误输出”与“错误点”剖析的形式，直观展示了高频违规场景（数据缺失、绝对化、逻辑跳跃、维度缺失），并指向需遵循的`[CONSTRAINTS]`模块。**针对错误**：通过正反案例，同时解决`constraint_missing`（展示合规边界）、`logic`（展示推理过程）和`accuracy`（强调数据引用）。**预期效果**：通过具体、场景化的示例，为模型提供更直观、可模仿的合规输出模板和明确的错误警示，降低违规概率，提升分析逻辑性。"
+      },
+      {
+        "candidate_id": "candidate_3",
+        "optimization_strategy": "约束增强策略（聚焦分析维度完整性）",
+        "target_errors": "constraint_missing",
+        "optimization_explanation": "**修改模块**：`[CONSTRAINTS]` 第3条。**策略应用**：采用约束增强策略，高度聚焦于解决`constraint_missing`中最可能出现的“分析维度缺失”问题。将原来的“必须涵盖”升级为“**强制性完整框架**”和“**输出中必须依次包含**”的更强指令。新增“**硬性要求**”子项，规定了数据缺失时的标准处理话术，强制模型在输出结构中保留所有四个维度的“位置”，即使无法深入分析。**针对错误**：精准打击因模型偷懒或数据借口导致的维度缺失（`constraint_missing`的主要表现之一）。**预期效果**：确保输出的分析总结在结构上百分百覆盖要求的四个信贷维度，极大减少因遗漏维度而扣分的情况，提升输出的规范性和完整性。"
+      }
+    ]
+  },
+  "resampling": {
+    "enabled": true,
+    "train_ids": [
+      "case_002",
+      "case_001",
+      "case_004",
+      "case_003",
+      "case_005",
+      "case_008",
+      "case_007",
+      "case_012",
+      "case_011"
+    ],
+    "val_ids": [
+      "case_010",
+      "case_009",
+      "case_006"
+    ],
+    "train_count": 9,
+    "val_count": 3,
+    "rolling_val_score": 76.0,
+    "rolling_val_details": [
+      {
+        "input_id": "case_010",
+        "sample_type": "normal",
+        "score": 72.25,
+        "exception": ""
+      },
+      {
+        "input_id": "case_009",
+        "sample_type": "hard",
+        "score": 78.0,
+        "exception": ""
+      },
+      {
+        "input_id": "case_006",
+        "sample_type": "normal",
+        "score": 77.75,
+        "exception": ""
+      }
+    ],
+    "train_val_gap": -2.65
+  }
+}

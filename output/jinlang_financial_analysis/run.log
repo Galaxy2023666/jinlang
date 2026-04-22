@@ -1,0 +1,677 @@
+2026-04-22 10:58:09 [INFO] jinlang: 多Agent Prompt自动优化系统启动
+2026-04-22 10:58:09 [INFO] jinlang: 日志文件: output\jinlang_financial_analysis\run.log
+2026-04-22 10:58:09 [INFO] jinlang: 任务配置: data/samples/jinlang_config.json
+2026-04-22 10:58:09 [WARNING] jinlang: 初始Prompt模块不完整: ['few_shot']
+2026-04-22 10:58:09 [INFO] jinlang: 任务ID: jinlang_financial_analysis
+2026-04-22 10:58:09 [INFO] jinlang: 任务定义: 基于银行对公客户经理提供的企业名称、股票代码及具体分析需求（如授信评估、偿债能力分析等），生成专业、准确、贴合银行业务场景的企业财务分析整体总结，辅助客户经理开展客户授信、风险评估、业务决策等工作。...
+2026-04-22 10:58:09 [INFO] jinlang: 输入数据量: 12
+2026-04-22 10:58:09 [INFO] jinlang: 验证集数据量: 5
+2026-04-22 10:58:09 [INFO] jinlang: 评分维度: 4
+2026-04-22 10:58:09 [INFO] jinlang: 动态重采样: 启用 (train_ratio=0.75, stratified=True)
+2026-04-22 10:58:09 [INFO] src.scheduler.outer_loop: 初始Prompt版本: v1.0
+2026-04-22 10:58:09 [INFO] src.scheduler.outer_loop: 最大迭代轮数: 10
+2026-04-22 10:58:09 [INFO] src.scheduler.outer_loop: 第 1 轮迭代开始 (版本: v1.0)
+2026-04-22 10:58:09 [INFO] src.scheduler.outer_loop: 第 1 轮数据重采样: Train=9条 [case_010, case_007, case_009, case_003, case_011, case_006, case_008, case_002, case_012], Val=3条 [case_005, case_004, case_001]
+2026-04-22 10:58:09 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v1.0
+2026-04-22 10:58:09 [INFO] src.utils.prompt_builder: 已加载财报数据文件: C:\Users\86176\CodeBuddy\jinlang\data\samples\company_financial_data.json
+2026-04-22 10:58:09 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 赤峰吉隆黄金矿业股份有限公司
+2026-04-22 10:58:09 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 江苏晟楠电子科技股份有限公司
+2026-04-22 10:58:09 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 北京云星宇交通科技股份有限公司
+2026-04-22 10:58:09 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 湖南黄金股份有限公司
+2026-04-22 10:58:09 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江永和制冷股份有限公司
+2026-04-22 10:58:09 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 山东力诺医药包装股份有限公司
+2026-04-22 10:58:09 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 千禾味业食品股份有限公司
+2026-04-22 10:58:09 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 成都佳发安泰教育科技股份有限公司
+2026-04-22 10:58:09 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 汉嘉设计集团股份有限公司
+2026-04-22 10:58:09 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:09 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:09 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:09 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:09 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:09 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:09 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:09 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:09 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:20 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_012, 耗时=11.5s, 内容长度=500
+2026-04-22 10:58:21 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:22 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_010, 耗时=13.0s, 内容长度=553
+2026-04-22 10:58:22 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_011, 耗时=13.2s, 内容长度=559
+2026-04-22 10:58:22 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:22 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:23 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_002, 耗时=13.6s, 内容长度=619
+2026-04-22 10:58:23 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_009, 耗时=13.7s, 内容长度=580
+2026-04-22 10:58:23 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_007, 耗时=13.7s, 内容长度=619
+2026-04-22 10:58:23 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:23 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_006, 耗时=13.8s, 内容长度=592
+2026-04-22 10:58:23 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:23 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:23 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:24 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_003, 耗时=15.4s, 内容长度=712
+2026-04-22 10:58:24 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:58:26 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_008, 耗时=17.6s, 内容长度=771
+2026-04-22 10:58:27 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:59:19 [INFO] src.scheduler.outer_loop: 第1轮聚合完成，最优候选: v1.0
+2026-04-22 10:59:19 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江荣泰电工器材股份有限公司
+2026-04-22 10:59:19 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 青岛海容商用冷链股份有限公司
+2026-04-22 10:59:19 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 深圳市特发信息股份有限公司
+2026-04-22 10:59:19 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:59:20 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:59:20 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:59:33 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_005, 耗时=13.9s, 内容长度=630
+2026-04-22 10:59:33 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:59:35 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_004, 耗时=16.0s, 内容长度=714
+2026-04-22 10:59:36 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 10:59:36 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_001, 耗时=16.3s, 内容长度=753
+2026-04-22 10:59:36 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:00:32 [INFO] src.scheduler.outer_loop: 滚动验证: Val均分=75.6, Train均分=69.3, Gap=-6.3
+2026-04-22 11:00:32 [INFO] src.scheduler.outer_loop: [全局最优更新] 新最优版本 v1.0，分数 69.3（第1轮）
+2026-04-22 11:00:32 [INFO] src.scheduler.outer_loop: 第 1 轮快照已保存: output\jinlang_financial_analysis\rounds/round_1_summary.json
+2026-04-22 11:00:32 [INFO] src.scheduler.outer_loop:   候选Prompt: v1.0
+2026-04-22 11:00:32 [INFO] src.scheduler.outer_loop: 第 2 轮迭代开始 (版本: v2.0)
+2026-04-22 11:00:32 [INFO] src.scheduler.outer_loop: 第 2 轮数据重采样: Train=9条 [case_007, case_011, case_002, case_006, case_008, case_010, case_003, case_001, case_012], Val=3条 [case_009, case_005, case_004]
+2026-04-22 11:00:32 [INFO] src.scheduler.outer_loop: 调用Agent C生成候选Prompt...
+2026-04-22 11:00:32 [INFO] src.agents.optimizer: Agent C prompt 总长度: 1907 字符
+2026-04-22 11:00:53 [INFO] openai._base_client: Retrying request to /chat/completions in 0.473123 seconds
+2026-04-22 11:00:54 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:01:53 [INFO] src.agents.optimizer: 优化完成，生成 3/3 个有效候选
+2026-04-22 11:01:53 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v2.1
+2026-04-22 11:01:53 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 江苏晟楠电子科技股份有限公司
+2026-04-22 11:01:53 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江永和制冷股份有限公司
+2026-04-22 11:01:53 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 成都佳发安泰教育科技股份有限公司
+2026-04-22 11:01:53 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 山东力诺医药包装股份有限公司
+2026-04-22 11:01:53 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 千禾味业食品股份有限公司
+2026-04-22 11:01:53 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 赤峰吉隆黄金矿业股份有限公司
+2026-04-22 11:01:53 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 湖南黄金股份有限公司
+2026-04-22 11:01:53 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 深圳市特发信息股份有限公司
+2026-04-22 11:01:53 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 汉嘉设计集团股份有限公司
+2026-04-22 11:01:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:01:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:01:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:01:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:01:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:01:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:01:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:01:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:01:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:02:08 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_012, 耗时=14.9s, 内容长度=675
+2026-04-22 11:02:08 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:02:09 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_003, 耗时=15.9s, 内容长度=731
+2026-04-22 11:02:09 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:02:09 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_010, 耗时=16.7s, 内容长度=729
+2026-04-22 11:02:10 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:02:10 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_011, 耗时=17.2s, 内容长度=779
+2026-04-22 11:02:10 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:02:10 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_006, 耗时=17.5s, 内容长度=804
+2026-04-22 11:02:11 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:02:12 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_008, 耗时=19.0s, 内容长度=858
+2026-04-22 11:02:12 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:02:13 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_002, 耗时=20.0s, 内容长度=901
+2026-04-22 11:02:13 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:02:14 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_001, 耗时=20.8s, 内容长度=907
+2026-04-22 11:02:14 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:02:15 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_007, 耗时=21.8s, 内容长度=985
+2026-04-22 11:02:15 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:13 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v2.2
+2026-04-22 11:03:13 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 江苏晟楠电子科技股份有限公司
+2026-04-22 11:03:13 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江永和制冷股份有限公司
+2026-04-22 11:03:13 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 成都佳发安泰教育科技股份有限公司
+2026-04-22 11:03:13 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 山东力诺医药包装股份有限公司
+2026-04-22 11:03:13 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 千禾味业食品股份有限公司
+2026-04-22 11:03:13 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 赤峰吉隆黄金矿业股份有限公司
+2026-04-22 11:03:13 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 湖南黄金股份有限公司
+2026-04-22 11:03:13 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 深圳市特发信息股份有限公司
+2026-04-22 11:03:13 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 汉嘉设计集团股份有限公司
+2026-04-22 11:03:13 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:13 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:13 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:13 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:13 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:13 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:13 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:13 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:14 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:27 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_010, 耗时=13.9s, 内容长度=593
+2026-04-22 11:03:27 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:27 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_006, 耗时=14.0s, 内容长度=619
+2026-04-22 11:03:27 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:28 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_008, 耗时=15.1s, 内容长度=657
+2026-04-22 11:03:28 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_003, 耗时=15.3s, 内容长度=643
+2026-04-22 11:03:28 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:28 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:29 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_011, 耗时=15.9s, 内容长度=668
+2026-04-22 11:03:29 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:30 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_007, 耗时=17.1s, 内容长度=760
+2026-04-22 11:03:30 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:31 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_002, 耗时=18.5s, 内容长度=808
+2026-04-22 11:03:32 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:32 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_012, 耗时=18.9s, 内容长度=860
+2026-04-22 11:03:32 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:03:36 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_001, 耗时=22.6s, 内容长度=989
+2026-04-22 11:03:36 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:35 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v2.3
+2026-04-22 11:04:35 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 江苏晟楠电子科技股份有限公司
+2026-04-22 11:04:35 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江永和制冷股份有限公司
+2026-04-22 11:04:35 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 成都佳发安泰教育科技股份有限公司
+2026-04-22 11:04:35 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 山东力诺医药包装股份有限公司
+2026-04-22 11:04:35 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 千禾味业食品股份有限公司
+2026-04-22 11:04:35 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 赤峰吉隆黄金矿业股份有限公司
+2026-04-22 11:04:35 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 湖南黄金股份有限公司
+2026-04-22 11:04:35 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 深圳市特发信息股份有限公司
+2026-04-22 11:04:35 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 汉嘉设计集团股份有限公司
+2026-04-22 11:04:35 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:35 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:35 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:35 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:35 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:35 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:35 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:35 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:35 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:47 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_012, 耗时=11.9s, 内容长度=480
+2026-04-22 11:04:47 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:49 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_010, 耗时=13.9s, 内容长度=542
+2026-04-22 11:04:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:50 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_006, 耗时=15.6s, 内容长度=633
+2026-04-22 11:04:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:53 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_003, 耗时=17.9s, 内容长度=723
+2026-04-22 11:04:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:53 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_011, 耗时=18.2s, 内容长度=724
+2026-04-22 11:04:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:53 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_001, 耗时=18.5s, 内容长度=721
+2026-04-22 11:04:54 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:54 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_002, 耗时=19.6s, 内容长度=780
+2026-04-22 11:04:55 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:55 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_007, 耗时=19.9s, 内容长度=790
+2026-04-22 11:04:55 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:04:57 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_008, 耗时=22.1s, 内容长度=883
+2026-04-22 11:04:57 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:05:47 [INFO] openai._base_client: Retrying request to /chat/completions in 0.433037 seconds
+2026-04-22 11:05:48 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:05:51 [INFO] openai._base_client: Retrying request to /chat/completions in 0.497491 seconds
+2026-04-22 11:05:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:05:54 [INFO] openai._base_client: Retrying request to /chat/completions in 0.437748 seconds
+2026-04-22 11:05:54 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:06:47 [INFO] src.scheduler.outer_loop: 第2轮聚合完成，最优候选: v2.1
+2026-04-22 11:06:47 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 北京云星宇交通科技股份有限公司
+2026-04-22 11:06:47 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江荣泰电工器材股份有限公司
+2026-04-22 11:06:47 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 青岛海容商用冷链股份有限公司
+2026-04-22 11:06:47 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:06:48 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:06:48 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:07:07 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_009, 耗时=19.2s, 内容长度=757
+2026-04-22 11:07:07 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:07:08 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_005, 耗时=20.4s, 内容长度=799
+2026-04-22 11:07:08 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:07:10 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_004, 耗时=22.7s, 内容长度=922
+2026-04-22 11:07:10 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:08:06 [INFO] src.scheduler.outer_loop: 滚动验证: Val均分=77.2, Train均分=72.7, Gap=-4.5
+2026-04-22 11:08:06 [INFO] src.scheduler.outer_loop: [全局最优更新] 新最优版本 v2.1，分数 72.7（第2轮）
+2026-04-22 11:08:06 [INFO] src.scheduler.outer_loop: 第 2 轮快照已保存: output\jinlang_financial_analysis\rounds/round_2_summary.json
+2026-04-22 11:08:06 [INFO] src.scheduler.outer_loop:   候选Prompt: v2.1, v2.2, v2.3
+2026-04-22 11:08:06 [INFO] src.scheduler.outer_loop: 第 3 轮迭代开始 (版本: v3.0)
+2026-04-22 11:08:06 [INFO] src.scheduler.outer_loop: 第 3 轮数据重采样: Train=9条 [case_012, case_008, case_005, case_006, case_010, case_003, case_007, case_001, case_002], Val=3条 [case_004, case_009, case_011]
+2026-04-22 11:08:06 [INFO] src.scheduler.outer_loop: 调用Agent C生成候选Prompt...
+2026-04-22 11:08:06 [INFO] src.agents.optimizer: Agent C prompt 总长度: 2204 字符
+2026-04-22 11:08:07 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:09:57 [INFO] src.agents.optimizer: 优化完成，生成 3/3 个有效候选
+2026-04-22 11:09:57 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v3.1
+2026-04-22 11:09:57 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 汉嘉设计集团股份有限公司
+2026-04-22 11:09:57 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 千禾味业食品股份有限公司
+2026-04-22 11:09:57 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江荣泰电工器材股份有限公司
+2026-04-22 11:09:57 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 山东力诺医药包装股份有限公司
+2026-04-22 11:09:57 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 赤峰吉隆黄金矿业股份有限公司
+2026-04-22 11:09:57 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 湖南黄金股份有限公司
+2026-04-22 11:09:57 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 江苏晟楠电子科技股份有限公司
+2026-04-22 11:09:57 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 深圳市特发信息股份有限公司
+2026-04-22 11:09:57 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 成都佳发安泰教育科技股份有限公司
+2026-04-22 11:09:57 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:09:57 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:09:57 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:09:57 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:09:57 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:09:57 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:09:57 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:09:57 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:09:58 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:10:12 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_012, 耗时=15.1s, 内容长度=620
+2026-04-22 11:10:12 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:10:13 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_006, 耗时=15.9s, 内容长度=659
+2026-04-22 11:10:13 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:10:14 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_010, 耗时=16.4s, 内容长度=688
+2026-04-22 11:10:14 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:10:19 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_005, 耗时=21.4s, 内容长度=959
+2026-04-22 11:10:19 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:10:19 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_008, 耗时=22.2s, 内容长度=945
+2026-04-22 11:10:20 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:10:20 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_001, 耗时=23.2s, 内容长度=1001
+2026-04-22 11:10:20 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_007, 耗时=23.2s, 内容长度=1022
+2026-04-22 11:10:20 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_003, 耗时=23.3s, 内容长度=1034
+2026-04-22 11:10:20 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:10:20 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:10:21 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:10:23 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_002, 耗时=25.7s, 内容长度=1106
+2026-04-22 11:10:23 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:11:21 [INFO] openai._base_client: Retrying request to /chat/completions in 0.413593 seconds
+2026-04-22 11:11:21 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:17 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v3.2
+2026-04-22 11:12:17 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 汉嘉设计集团股份有限公司
+2026-04-22 11:12:17 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 千禾味业食品股份有限公司
+2026-04-22 11:12:17 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江荣泰电工器材股份有限公司
+2026-04-22 11:12:17 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 山东力诺医药包装股份有限公司
+2026-04-22 11:12:17 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 赤峰吉隆黄金矿业股份有限公司
+2026-04-22 11:12:17 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 湖南黄金股份有限公司
+2026-04-22 11:12:17 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 江苏晟楠电子科技股份有限公司
+2026-04-22 11:12:17 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 深圳市特发信息股份有限公司
+2026-04-22 11:12:17 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 成都佳发安泰教育科技股份有限公司
+2026-04-22 11:12:17 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:17 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:17 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:17 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:17 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:17 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:17 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:17 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:17 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:27 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_010, 耗时=10.8s, 内容长度=476
+2026-04-22 11:12:28 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:30 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_005, 耗时=13.1s, 内容长度=594
+2026-04-22 11:12:30 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_012, 耗时=13.2s, 内容长度=571
+2026-04-22 11:12:30 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:30 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:30 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_008, 耗时=13.7s, 内容长度=633
+2026-04-22 11:12:31 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:31 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_006, 耗时=13.9s, 内容长度=650
+2026-04-22 11:12:31 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:32 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_003, 耗时=14.8s, 内容长度=674
+2026-04-22 11:12:32 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:33 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_002, 耗时=16.5s, 内容长度=743
+2026-04-22 11:12:34 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:34 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_001, 耗时=17.5s, 内容长度=789
+2026-04-22 11:12:34 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:12:36 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_007, 耗时=19.3s, 内容长度=855
+2026-04-22 11:12:36 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:26 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v3.3
+2026-04-22 11:13:26 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 汉嘉设计集团股份有限公司
+2026-04-22 11:13:26 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 千禾味业食品股份有限公司
+2026-04-22 11:13:26 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江荣泰电工器材股份有限公司
+2026-04-22 11:13:26 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 山东力诺医药包装股份有限公司
+2026-04-22 11:13:26 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 赤峰吉隆黄金矿业股份有限公司
+2026-04-22 11:13:26 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 湖南黄金股份有限公司
+2026-04-22 11:13:26 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 江苏晟楠电子科技股份有限公司
+2026-04-22 11:13:26 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 深圳市特发信息股份有限公司
+2026-04-22 11:13:26 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 成都佳发安泰教育科技股份有限公司
+2026-04-22 11:13:26 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:26 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:26 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:26 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:26 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:26 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:26 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:26 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:26 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:48 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_007, 耗时=21.9s, 内容长度=1031
+2026-04-22 11:13:48 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:48 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_012, 耗时=22.1s, 内容长度=1048
+2026-04-22 11:13:48 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:48 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_003, 耗时=22.3s, 内容长度=1126
+2026-04-22 11:13:48 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:48 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_006, 耗时=22.6s, 内容长度=1104
+2026-04-22 11:13:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:51 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_008, 耗时=24.9s, 内容长度=1175
+2026-04-22 11:13:51 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_002, 耗时=24.8s, 内容长度=1195
+2026-04-22 11:13:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:51 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_005, 耗时=25.0s, 内容长度=1212
+2026-04-22 11:13:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:53 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_010, 耗时=27.2s, 内容长度=1342
+2026-04-22 11:13:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:13:55 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_001, 耗时=28.7s, 内容长度=1404
+2026-04-22 11:13:55 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:14:57 [INFO] src.scheduler.outer_loop: 第3轮聚合完成，最优候选: v3.1
+2026-04-22 11:14:57 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 青岛海容商用冷链股份有限公司
+2026-04-22 11:14:57 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 北京云星宇交通科技股份有限公司
+2026-04-22 11:14:57 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江永和制冷股份有限公司
+2026-04-22 11:14:58 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:14:58 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:14:58 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:15:16 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_011, 耗时=18.5s, 内容长度=877
+2026-04-22 11:15:16 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:15:17 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_004, 耗时=19.5s, 内容长度=910
+2026-04-22 11:15:17 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:15:19 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_009, 耗时=21.2s, 内容长度=994
+2026-04-22 11:15:19 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:16:15 [INFO] src.scheduler.outer_loop: 滚动验证: Val均分=76.1, Train均分=74.7, Gap=-1.4
+2026-04-22 11:16:15 [INFO] src.scheduler.outer_loop: [全局最优更新] 新最优版本 v3.1，分数 74.7（第3轮）
+2026-04-22 11:16:15 [INFO] src.scheduler.outer_loop: 第 3 轮快照已保存: output\jinlang_financial_analysis\rounds/round_3_summary.json
+2026-04-22 11:16:15 [INFO] src.scheduler.outer_loop:   候选Prompt: v3.1, v3.2, v3.3
+2026-04-22 11:16:15 [INFO] src.scheduler.outer_loop: 第 4 轮迭代开始 (版本: v4.0)
+2026-04-22 11:16:15 [INFO] src.scheduler.outer_loop: 第 4 轮数据重采样: Train=9条 [case_008, case_010, case_011, case_004, case_007, case_005, case_003, case_009, case_012], Val=3条 [case_001, case_006, case_002]
+2026-04-22 11:16:15 [INFO] src.scheduler.outer_loop: 调用Agent C生成候选Prompt...
+2026-04-22 11:16:15 [INFO] src.agents.optimizer: Agent C prompt 总长度: 2492 字符
+2026-04-22 11:16:16 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:14 [INFO] src.agents.optimizer: 优化完成，生成 3/3 个有效候选
+2026-04-22 11:18:14 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v4.1
+2026-04-22 11:18:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 千禾味业食品股份有限公司
+2026-04-22 11:18:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 赤峰吉隆黄金矿业股份有限公司
+2026-04-22 11:18:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江永和制冷股份有限公司
+2026-04-22 11:18:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 青岛海容商用冷链股份有限公司
+2026-04-22 11:18:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 江苏晟楠电子科技股份有限公司
+2026-04-22 11:18:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江荣泰电工器材股份有限公司
+2026-04-22 11:18:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 湖南黄金股份有限公司
+2026-04-22 11:18:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 北京云星宇交通科技股份有限公司
+2026-04-22 11:18:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 汉嘉设计集团股份有限公司
+2026-04-22 11:18:14 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:14 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:14 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:14 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:14 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:14 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:14 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:14 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:14 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:38 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_010, 耗时=24.6s, 内容长度=1151
+2026-04-22 11:18:39 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:40 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_008, 耗时=25.8s, 内容长度=1126
+2026-04-22 11:18:40 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:41 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_007, 耗时=27.2s, 内容长度=1253
+2026-04-22 11:18:41 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:42 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_011, 耗时=28.3s, 内容长度=1262
+2026-04-22 11:18:42 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:42 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_004, 耗时=28.5s, 内容长度=1337
+2026-04-22 11:18:43 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_003, 耗时=28.8s, 内容长度=1348
+2026-04-22 11:18:43 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:43 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:45 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_012, 耗时=31.1s, 内容长度=1407
+2026-04-22 11:18:45 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:47 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_009, 耗时=33.5s, 内容长度=1475
+2026-04-22 11:18:47 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:18:49 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_005, 耗时=35.2s, 内容长度=1640
+2026-04-22 11:18:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:19:51 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v4.2
+2026-04-22 11:19:51 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 千禾味业食品股份有限公司
+2026-04-22 11:19:51 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 赤峰吉隆黄金矿业股份有限公司
+2026-04-22 11:19:51 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江永和制冷股份有限公司
+2026-04-22 11:19:51 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 青岛海容商用冷链股份有限公司
+2026-04-22 11:19:51 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 江苏晟楠电子科技股份有限公司
+2026-04-22 11:19:51 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江荣泰电工器材股份有限公司
+2026-04-22 11:19:51 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 湖南黄金股份有限公司
+2026-04-22 11:19:51 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 北京云星宇交通科技股份有限公司
+2026-04-22 11:19:51 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 汉嘉设计集团股份有限公司
+2026-04-22 11:19:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:19:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:19:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:19:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:19:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:19:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:19:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:19:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:19:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:20:09 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_012, 耗时=18.1s, 内容长度=735
+2026-04-22 11:20:09 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:20:10 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_003, 耗时=19.1s, 内容长度=818
+2026-04-22 11:20:10 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:20:10 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_007, 耗时=19.8s, 内容长度=795
+2026-04-22 11:20:10 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:20:11 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_008, 耗时=20.6s, 内容长度=838
+2026-04-22 11:20:11 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:20:12 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_011, 耗时=21.1s, 内容长度=838
+2026-04-22 11:20:12 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:20:14 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_009, 耗时=23.8s, 内容长度=996
+2026-04-22 11:20:15 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:20:15 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_010, 耗时=24.5s, 内容长度=1021
+2026-04-22 11:20:15 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:20:16 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_004, 耗时=25.1s, 内容长度=1040
+2026-04-22 11:20:16 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:20:18 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_005, 耗时=27.6s, 内容长度=1161
+2026-04-22 11:20:19 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:14 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v4.3
+2026-04-22 11:21:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 千禾味业食品股份有限公司
+2026-04-22 11:21:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 赤峰吉隆黄金矿业股份有限公司
+2026-04-22 11:21:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江永和制冷股份有限公司
+2026-04-22 11:21:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 青岛海容商用冷链股份有限公司
+2026-04-22 11:21:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 江苏晟楠电子科技股份有限公司
+2026-04-22 11:21:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江荣泰电工器材股份有限公司
+2026-04-22 11:21:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 湖南黄金股份有限公司
+2026-04-22 11:21:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 北京云星宇交通科技股份有限公司
+2026-04-22 11:21:14 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 汉嘉设计集团股份有限公司
+2026-04-22 11:21:14 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:14 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:14 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:15 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:15 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:15 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:15 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:15 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:15 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:28 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_010, 耗时=13.9s, 内容长度=576
+2026-04-22 11:21:28 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_008, 耗时=14.0s, 内容长度=607
+2026-04-22 11:21:28 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:28 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:29 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_012, 耗时=14.2s, 内容长度=616
+2026-04-22 11:21:29 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:29 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_011, 耗时=15.0s, 内容长度=634
+2026-04-22 11:21:30 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:30 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_009, 耗时=15.8s, 内容长度=682
+2026-04-22 11:21:30 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_003, 耗时=16.0s, 内容长度=726
+2026-04-22 11:21:30 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:30 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_005, 耗时=16.0s, 内容长度=708
+2026-04-22 11:21:30 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:31 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:31 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_007, 耗时=16.2s, 内容长度=688
+2026-04-22 11:21:31 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:21:31 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_004, 耗时=16.8s, 内容长度=751
+2026-04-22 11:21:31 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:22:27 [INFO] src.scheduler.outer_loop: 第4轮聚合完成，最优候选: v4.1
+2026-04-22 11:22:27 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 深圳市特发信息股份有限公司
+2026-04-22 11:22:27 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 山东力诺医药包装股份有限公司
+2026-04-22 11:22:27 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 成都佳发安泰教育科技股份有限公司
+2026-04-22 11:22:27 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:22:27 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:22:27 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:22:50 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_006, 耗时=23.3s, 内容长度=1041
+2026-04-22 11:22:50 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:22:56 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_002, 耗时=29.3s, 内容长度=1300
+2026-04-22 11:22:56 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:22:59 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_001, 耗时=32.7s, 内容长度=1481
+2026-04-22 11:22:59 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:23:49 [INFO] src.scheduler.outer_loop: 滚动验证: Val均分=77.8, Train均分=74.1, Gap=-3.8
+2026-04-22 11:23:49 [WARNING] src.scheduler.outer_loop: [回退保护] 第4轮最优候选分数 74.1 < 全局最优 74.7 - 容忍度 0.0
+2026-04-22 11:23:49 [WARNING] src.scheduler.outer_loop: [回退保护] 已回退到全局最优版本 v3.1（第3轮，分数 74.7）
+2026-04-22 11:23:49 [WARNING] src.scheduler.outer_loop: [回退保护] 累计回退次数: 1
+2026-04-22 11:23:49 [INFO] src.scheduler.outer_loop: 第 4 轮快照已保存: output\jinlang_financial_analysis\rounds/round_4_summary.json
+2026-04-22 11:23:49 [INFO] src.scheduler.outer_loop:   候选Prompt: v4.1, v4.2, v4.3
+2026-04-22 11:23:49 [INFO] src.scheduler.outer_loop: 第 5 轮迭代开始 (版本: v5.0)
+2026-04-22 11:23:49 [INFO] src.scheduler.outer_loop: 第 5 轮数据重采样: Train=9条 [case_002, case_001, case_004, case_003, case_005, case_008, case_007, case_012, case_011], Val=3条 [case_010, case_009, case_006]
+2026-04-22 11:23:49 [INFO] src.scheduler.outer_loop: 调用Agent C生成候选Prompt...
+2026-04-22 11:23:49 [INFO] src.agents.optimizer: Agent C prompt 总长度: 2586 字符
+2026-04-22 11:23:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:28 [INFO] src.agents.optimizer: 优化完成，生成 3/3 个有效候选
+2026-04-22 11:25:28 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v5.1
+2026-04-22 11:25:28 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 成都佳发安泰教育科技股份有限公司
+2026-04-22 11:25:28 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 深圳市特发信息股份有限公司
+2026-04-22 11:25:28 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 青岛海容商用冷链股份有限公司
+2026-04-22 11:25:28 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 湖南黄金股份有限公司
+2026-04-22 11:25:28 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江荣泰电工器材股份有限公司
+2026-04-22 11:25:28 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 千禾味业食品股份有限公司
+2026-04-22 11:25:28 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 江苏晟楠电子科技股份有限公司
+2026-04-22 11:25:28 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 汉嘉设计集团股份有限公司
+2026-04-22 11:25:28 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江永和制冷股份有限公司
+2026-04-22 11:25:29 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:29 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:29 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:29 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:29 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:29 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:29 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:29 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:29 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:49 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_008, 耗时=20.1s, 内容长度=952
+2026-04-22 11:25:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:49 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_007, 耗时=20.3s, 内容长度=985
+2026-04-22 11:25:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:49 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_012, 耗时=20.4s, 内容长度=974
+2026-04-22 11:25:49 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_011, 耗时=20.4s, 内容长度=967
+2026-04-22 11:25:49 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_005, 耗时=20.5s, 内容长度=962
+2026-04-22 11:25:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:51 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_003, 耗时=22.8s, 内容长度=1074
+2026-04-22 11:25:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:52 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_001, 耗时=23.2s, 内容长度=1134
+2026-04-22 11:25:52 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:53 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_002, 耗时=24.4s, 内容长度=1172
+2026-04-22 11:25:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:25:53 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_004, 耗时=24.7s, 内容长度=1240
+2026-04-22 11:25:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:26:48 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v5.2
+2026-04-22 11:26:48 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 成都佳发安泰教育科技股份有限公司
+2026-04-22 11:26:48 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 深圳市特发信息股份有限公司
+2026-04-22 11:26:48 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 青岛海容商用冷链股份有限公司
+2026-04-22 11:26:48 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 湖南黄金股份有限公司
+2026-04-22 11:26:48 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江荣泰电工器材股份有限公司
+2026-04-22 11:26:48 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 千禾味业食品股份有限公司
+2026-04-22 11:26:48 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 江苏晟楠电子科技股份有限公司
+2026-04-22 11:26:48 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 汉嘉设计集团股份有限公司
+2026-04-22 11:26:48 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江永和制冷股份有限公司
+2026-04-22 11:26:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:26:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:26:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:26:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:26:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:26:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:26:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:26:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:26:49 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:27:02 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_004, 耗时=14.0s, 内容长度=668
+2026-04-22 11:27:03 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:27:05 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_011, 耗时=16.4s, 内容长度=773
+2026-04-22 11:27:05 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:27:05 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_001, 耗时=17.0s, 内容长度=788
+2026-04-22 11:27:06 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_005, 耗时=17.1s, 内容长度=763
+2026-04-22 11:27:06 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:27:06 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:27:07 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_003, 耗时=18.6s, 内容长度=910
+2026-04-22 11:27:07 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:27:08 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_008, 耗时=19.8s, 内容长度=957
+2026-04-22 11:27:09 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:27:09 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_007, 耗时=20.2s, 内容长度=955
+2026-04-22 11:27:09 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_012, 耗时=20.3s, 内容长度=902
+2026-04-22 11:27:09 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:27:09 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:27:11 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_002, 耗时=22.9s, 内容长度=1079
+2026-04-22 11:27:12 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:05 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v5.3
+2026-04-22 11:28:05 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 成都佳发安泰教育科技股份有限公司
+2026-04-22 11:28:05 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 深圳市特发信息股份有限公司
+2026-04-22 11:28:05 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 青岛海容商用冷链股份有限公司
+2026-04-22 11:28:05 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 湖南黄金股份有限公司
+2026-04-22 11:28:05 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江荣泰电工器材股份有限公司
+2026-04-22 11:28:05 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 千禾味业食品股份有限公司
+2026-04-22 11:28:05 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 江苏晟楠电子科技股份有限公司
+2026-04-22 11:28:05 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 汉嘉设计集团股份有限公司
+2026-04-22 11:28:05 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 浙江永和制冷股份有限公司
+2026-04-22 11:28:05 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:05 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:05 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:05 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:05 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:05 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:05 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:05 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:05 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:23 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_007, 耗时=18.4s, 内容长度=843
+2026-04-22 11:28:23 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:24 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_008, 耗时=18.9s, 内容长度=883
+2026-04-22 11:28:24 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:24 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_011, 耗时=19.7s, 内容长度=917
+2026-04-22 11:28:24 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:25 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_012, 耗时=20.1s, 内容长度=944
+2026-04-22 11:28:25 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:26 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_005, 耗时=20.9s, 内容长度=1004
+2026-04-22 11:28:26 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:27 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_003, 耗时=22.0s, 内容长度=1048
+2026-04-22 11:28:27 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:27 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_001, 耗时=22.7s, 内容长度=1091
+2026-04-22 11:28:28 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:28 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_004, 耗时=23.6s, 内容长度=1130
+2026-04-22 11:28:28 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:28:29 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_002, 耗时=24.4s, 内容长度=1171
+2026-04-22 11:28:29 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:29:20 [INFO] src.scheduler.outer_loop: 第5轮聚合完成，最优候选: v5.2
+2026-04-22 11:29:20 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 赤峰吉隆黄金矿业股份有限公司
+2026-04-22 11:29:20 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 北京云星宇交通科技股份有限公司
+2026-04-22 11:29:20 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 山东力诺医药包装股份有限公司
+2026-04-22 11:29:20 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:29:20 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:29:20 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:29:35 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_006, 耗时=14.8s, 内容长度=670
+2026-04-22 11:29:35 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:29:38 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_010, 耗时=18.3s, 内容长度=849
+2026-04-22 11:29:38 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:29:38 [INFO] src.agents.generator: [Async] 生成成功: input_id=case_009, 耗时=18.5s, 内容长度=830
+2026-04-22 11:29:39 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:30:30 [INFO] src.scheduler.outer_loop: 滚动验证: Val均分=76.0, Train均分=73.3, Gap=-2.7
+2026-04-22 11:30:30 [WARNING] src.scheduler.outer_loop: [回退保护] 第5轮最优候选分数 73.3 < 全局最优 74.7 - 容忍度 0.0
+2026-04-22 11:30:30 [WARNING] src.scheduler.outer_loop: [回退保护] 已回退到全局最优版本 v3.1（第3轮，分数 74.7）
+2026-04-22 11:30:30 [WARNING] src.scheduler.outer_loop: [回退保护] 累计回退次数: 2
+2026-04-22 11:30:30 [INFO] src.scheduler.outer_loop: 第 5 轮快照已保存: output\jinlang_financial_analysis\rounds/round_5_summary.json
+2026-04-22 11:30:30 [INFO] src.scheduler.outer_loop:   候选Prompt: v5.1, v5.2, v5.3
+2026-04-22 11:30:30 [INFO] src.scheduler.outer_loop: 
+迭代终止，原因: ability_degradation
+2026-04-22 11:30:30 [INFO] src.scheduler.outer_loop: 优化报告已保存: output\jinlang_financial_analysis\optimization_report.json
+2026-04-22 11:30:30 [INFO] src.scheduler.outer_loop: 最优Prompt已保存: output\jinlang_financial_analysis\best_prompt.txt
+2026-04-22 11:30:30 [INFO] src.scheduler.outer_loop: 重采样历史已保存: output\jinlang_financial_analysis\resampling_history.json
+2026-04-22 11:30:30 [INFO] src.scheduler.outer_loop: 详细迭代日志已保存: output\jinlang_financial_analysis\iteration_detail.log
+2026-04-22 11:30:30 [INFO] src.scheduler.outer_loop: 优化完成，结果目录: output\jinlang_financial_analysis
+2026-04-22 11:30:30 [INFO] src.scheduler.outer_loop: 开始验证集对比测试，验证数据量: 5
+2026-04-22 11:30:30 [INFO] src.scheduler.outer_loop:   基线Prompt: v1.0（初始）
+2026-04-22 11:30:30 [INFO] src.scheduler.outer_loop:   优化Prompt: v3.1（最优）
+2026-04-22 11:30:30 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 西藏城市发展投资股份有限公司
+2026-04-22 11:30:30 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:30:46 [INFO] src.agents.generator: 生成成功: input_id=val_001, 耗时=16.1s, 内容长度=681
+2026-04-22 11:30:46 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:31:29 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 西藏城市发展投资股份有限公司
+2026-04-22 11:31:30 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:31:56 [INFO] src.agents.generator: 生成成功: input_id=val_001, 耗时=26.5s, 内容长度=1132
+2026-04-22 11:31:56 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:32:45 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 青岛伟隆阀门股份有限公司
+2026-04-22 11:32:45 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:32:58 [INFO] src.agents.generator: 生成成功: input_id=val_002, 耗时=13.3s, 内容长度=599
+2026-04-22 11:32:58 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:33:41 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 青岛伟隆阀门股份有限公司
+2026-04-22 11:33:41 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:34:01 [INFO] src.agents.generator: 生成成功: input_id=val_002, 耗时=19.5s, 内容长度=926
+2026-04-22 11:34:01 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:34:43 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 四川千里倍益康医疗科技股份有限公司
+2026-04-22 11:34:43 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:34:57 [INFO] src.agents.generator: 生成成功: input_id=val_003, 耗时=14.4s, 内容长度=695
+2026-04-22 11:34:57 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:35:43 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 四川千里倍益康医疗科技股份有限公司
+2026-04-22 11:35:43 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:36:01 [INFO] src.agents.generator: 生成成功: input_id=val_003, 耗时=18.0s, 内容长度=861
+2026-04-22 11:36:01 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:36:53 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 东杰智能科技集团股份有限公司
+2026-04-22 11:36:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:37:07 [INFO] src.agents.generator: 生成成功: input_id=val_004, 耗时=14.1s, 内容长度=667
+2026-04-22 11:37:07 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:37:49 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 东杰智能科技集团股份有限公司
+2026-04-22 11:37:50 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:38:04 [INFO] src.agents.generator: 生成成功: input_id=val_004, 耗时=14.8s, 内容长度=671
+2026-04-22 11:38:04 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:38:48 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 江苏宁沪高速公路股份有限公司
+2026-04-22 11:38:48 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:39:02 [INFO] src.agents.generator: 生成成功: input_id=val_005, 耗时=14.8s, 内容长度=713
+2026-04-22 11:39:03 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:39:53 [INFO] src.utils.prompt_builder: 已匹配到财报数据: 江苏宁沪高速公路股份有限公司
+2026-04-22 11:39:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:40:11 [INFO] src.agents.generator: 生成成功: input_id=val_005, 耗时=18.2s, 内容长度=857
+2026-04-22 11:40:11 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-22 11:41:03 [INFO] src.scheduler.outer_loop: 验证结果已保存: output\jinlang_financial_analysis\validation_result.json
+2026-04-22 11:41:03 [INFO] src.scheduler.outer_loop: 验证集对比完成: 基线均分=70.2, 优化均分=74.7, 提升=+4.5
+2026-04-22 11:41:03 [INFO] jinlang: 
+============================================================
+2026-04-22 11:41:03 [INFO] jinlang: 最终优化结果:
+2026-04-22 11:41:03 [INFO] jinlang:   最优版本: v3.1
+2026-04-22 11:41:03 [INFO] jinlang:   最优分数: 74.69
+2026-04-22 11:41:03 [INFO] jinlang:   总迭代数: 5
+2026-04-22 11:41:03 [INFO] jinlang:   停止原因: ability_degradation

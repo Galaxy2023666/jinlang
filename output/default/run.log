@@ -1,0 +1,4 @@
+2026-04-13 09:56:53 [INFO] jinlang: 多Agent Prompt自动优化系统启动
+2026-04-13 09:56:53 [INFO] jinlang: 日志文件: output\default\run.log
+2026-04-13 09:56:53 [INFO] jinlang: 任务配置: data/samples/jinlang_config.json
+2026-04-13 09:56:53 [ERROR] jinlang: 配置解析失败: 'task_id'

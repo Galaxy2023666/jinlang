@@ -1,0 +1,107 @@
+[
+  {
+    "round": 1,
+    "train_ids": [
+      "case_010",
+      "case_007",
+      "case_009",
+      "case_003",
+      "case_011",
+      "case_006",
+      "case_008",
+      "case_002",
+      "case_012"
+    ],
+    "val_ids": [
+      "case_005",
+      "case_004",
+      "case_001"
+    ],
+    "train_count": 9,
+    "val_count": 3
+  },
+  {
+    "round": 2,
+    "train_ids": [
+      "case_007",
+      "case_011",
+      "case_002",
+      "case_006",
+      "case_008",
+      "case_010",
+      "case_003",
+      "case_001",
+      "case_012"
+    ],
+    "val_ids": [
+      "case_009",
+      "case_005",
+      "case_004"
+    ],
+    "train_count": 9,
+    "val_count": 3
+  },
+  {
+    "round": 3,
+    "train_ids": [
+      "case_012",
+      "case_008",
+      "case_005",
+      "case_006",
+      "case_010",
+      "case_003",
+      "case_007",
+      "case_001",
+      "case_002"
+    ],
+    "val_ids": [
+      "case_004",
+      "case_009",
+      "case_011"
+    ],
+    "train_count": 9,
+    "val_count": 3
+  },
+  {
+    "round": 4,
+    "train_ids": [
+      "case_008",
+      "case_010",
+      "case_011",
+      "case_004",
+      "case_007",
+      "case_005",
+      "case_003",
+      "case_009",
+      "case_012"
+    ],
+    "val_ids": [
+      "case_001",
+      "case_006",
+      "case_002"
+    ],
+    "train_count": 9,
+    "val_count": 3
+  },
+  {
+    "round": 5,
+    "train_ids": [
+      "case_002",
+      "case_001",
+      "case_004",
+      "case_003",
+      "case_005",
+      "case_008",
+      "case_007",
+      "case_012",
+      "case_011"
+    ],
+    "val_ids": [
+      "case_010",
+      "case_009",
+      "case_006"
+    ],
+    "train_count": 9,
+    "val_count": 3
+  }
+]

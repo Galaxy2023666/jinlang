@@ -1,0 +1,109 @@
+{
+  "round": 2,
+  "prompt_version": "v2.1",
+  "weighted_avg_score": 72.67,
+  "best_candidate_id": "v2.1",
+  "candidate_scores": {
+    "v2.1": 72.67,
+    "v2.2": 71.44,
+    "v2.3": 69.94
+  },
+  "candidate_score_variance": {
+    "v2.1": 21.71,
+    "v2.2": 21.53,
+    "v2.3": 30.62
+  },
+  "candidate_boundary_pass_rate": {
+    "v2.1": 0.0,
+    "v2.2": 0.0,
+    "v2.3": 0.0
+  },
+  "generation_exception_rate": 0.0,
+  "evaluation_exception_rate": 0.0,
+  "candidates": [
+    {
+      "version": "v2.1",
+      "prompt_file": "rounds/v2.1/prompt.json",
+      "is_best": true,
+      "cases_file": "rounds/v2.1/cases_output.json"
+    },
+    {
+      "version": "v2.2",
+      "prompt_file": "rounds/v2.2/prompt.json",
+      "is_best": false,
+      "cases_file": "rounds/v2.2/cases_output.json"
+    },
+    {
+      "version": "v2.3",
+      "prompt_file": "rounds/v2.3/prompt.json",
+      "is_best": false,
+      "cases_file": "rounds/v2.3/cases_output.json"
+    }
+  ],
+  "optimizer": {
+    "root_cause_analysis": "基于结构化评估结果，当前Prompt（v2.0）的核心问题在于：1. **约束缺失（权重371.0）**：这是最严重的错误。当前的[CONSTRAINTS]模块过于宽泛和模糊（如“用词常规即可，尽量简洁”），缺乏对银行业务场景、风险合规、数据真实性等关键方面的具体、可执行的硬性约束，导致模型输出可能偏离业务要求或产生误导性内容。2. **逻辑问题（权重83.0）**：当前的[EVALUATION]模块仅要求“财务分析逻辑基本通顺”，标准过低，未能引导模型构建从数据到结论的严谨分析链条，容易导致分析流于表面或因果倒置。优化优先级：首要解决`constraint_missing`，其次强化逻辑引导。",
+    "candidates_detail": [
+      {
+        "candidate_id": "candidate_1",
+        "optimization_strategy": "约束增强策略",
+        "target_errors": "constraint_missing",
+        "optimization_explanation": "**修改模块**：[CONSTRAINTS]。**策略**：针对`constraint_missing`错误，将原有模糊约束具体化、结构化。**针对的错误**：1. 补充了“数据真实性”的硬性约束（严禁虚构）。2. 明确了“风险合规”要求，定义了“过度风险预判”的具体表现（绝对化结论）和应使用的审慎措辞。3. 将分析视角锚定在“银行授信风险评估”的核心维度（偿债能力等）。**预期效果**：通过设置清晰的行为边界，大幅减少模型因约束不明而产生的随意性输出，确保分析内容更贴合银行业务场景的合规与审慎要求。"
+      },
+      {
+        "candidate_id": "candidate_2",
+        "optimization_strategy": "约束增强策略 + 逻辑引导微调",
+        "target_errors": "constraint_missing, logic",
+        "optimization_explanation": "**修改模块**：[CONSTRAINTS]、[EVALUATION]。**策略**：双模块协同优化。**针对的错误**：1. 在[CONSTRAINTS]中，针对`constraint_missing`，补充了“数据真实”、“风险中立”和“用途明确”三项具体约束，明确了输出的定位和底线。2. 在[EVALUATION]中，针对`logic`错误，将“逻辑基本通顺”细化为“能从...提炼...并建立...合理联系”，提供了逻辑连贯性的具体标准，引导模型构建更严谨的分析链条。**预期效果**：在约束内容边界的同时，提升分析结论的推导合理性和与银行业务的相关性，同时解决两大高频错误。"
+      },
+      {
+        "candidate_id": "candidate_3",
+        "optimization_strategy": "最小化修改策略",
+        "target_errors": "constraint_missing",
+        "optimization_explanation": "**修改模块**：[CONSTRAINTS]。**策略**：采用最小化修改，仅聚焦权重最高的`constraint_missing`错误。**针对的错误**：在原有约束条文后，以“**【关键约束】**”醒目方式，增补了三条最核心、最易违反的硬性规则：数据真实性、表述审慎性、内容相关性。**预期效果**：以最小改动成本，为模型注入最关键的银行业务分析“红线”意识，直接打击导致扣分最多的约束缺失问题，最大限度保留原始Prompt其他部分的有效性，避免因大改引发不可预知的能力波动。"
+      }
+    ]
+  },
+  "resampling": {
+    "enabled": true,
+    "train_ids": [
+      "case_007",
+      "case_011",
+      "case_002",
+      "case_006",
+      "case_008",
+      "case_010",
+      "case_003",
+      "case_001",
+      "case_012"
+    ],
+    "val_ids": [
+      "case_009",
+      "case_005",
+      "case_004"
+    ],
+    "train_count": 9,
+    "val_count": 3,
+    "rolling_val_score": 77.17,
+    "rolling_val_details": [
+      {
+        "input_id": "case_009",
+        "sample_type": "hard",
+        "score": 72.25,
+        "exception": ""
+      },
+      {
+        "input_id": "case_005",
+        "sample_type": "normal",
+        "score": 81.75,
+        "exception": ""
+      },
+      {
+        "input_id": "case_004",
+        "sample_type": "normal",
+        "score": 77.5,
+        "exception": ""
+      }
+    ],
+    "train_val_gap": -4.5
+  }
+}

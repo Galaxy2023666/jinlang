@@ -1,0 +1,73 @@
+{
+  "task_id": "text_classification_demo",
+  "task_definition": "对给定的用户评论进行情感分类，输出正面、负面或中性三个类别之一，并给出分类理由。",
+  "initial_prompt": {
+    "role": "你是一个专业的文本情感分析助手。",
+    "task": "对用户评论进行情感分类。",
+    "constraints": "必须从正面、负面、中性三个类别中选择一个。",
+    "evaluation": "分类准确、理由充分。",
+    "few_shot": "",
+    "format": "请以JSON格式输出：{\"sentiment\": \"正面/负面/中性\", \"reason\": \"分类理由\"}"
+  },
+  "rubric_config": {
+    "dimensions": [
+      {
+        "dimension_name": "分类准确性",
+        "weight": 0.4,
+        "full_score": 100,
+        "scoring_rules": "分类结果与黄金标准一致得100分，不一致得0分"
+      },
+      {
+        "dimension_name": "理由充分性",
+        "weight": 0.3,
+        "full_score": 100,
+        "scoring_rules": "理由清晰、有逻辑依据得80-100分；理由模糊得40-79分；无理由得0-39分"
+      },
+      {
+        "dimension_name": "格式规范性",
+        "weight": 0.2,
+        "full_score": 100,
+        "scoring_rules": "严格JSON格式、字段完整得100分；格式有小问题得60-89分；格式严重错误得0-59分"
+      },
+      {
+        "dimension_name": "输出简洁性",
+        "weight": 0.1,
+        "full_score": 100,
+        "scoring_rules": "无冗余信息得80-100分；有少量冗余得50-79分；大量冗余得0-49分"
+      }
+    ],
+    "critique_requirements": "每个扣分项必须对应具体的生成内容片段和黄金标准对照片段"
+  },
+  "input_data": [
+    {
+      "input_id": "case_001",
+      "input_content": "这个产品太好了，用起来非常舒服，强烈推荐给大家！",
+      "sample_type": "normal",
+      "golden_output": "{\"sentiment\": \"正面\", \"reason\": \"用户表达了高度满意，使用了'太好了'、'非常舒服'、'强烈推荐'等正面词汇。\"}"
+    },
+    {
+      "input_id": "case_002",
+      "input_content": "质量很差，用了一次就坏了，客服态度也不好，再也不买了。",
+      "sample_type": "normal",
+      "golden_output": "{\"sentiment\": \"负面\", \"reason\": \"用户表达了强烈不满，提到了质量问题、客服问题，并表示不会再次购买。\"}"
+    },
+    {
+      "input_id": "case_003",
+      "input_content": "收到了，外观和描述一致，就是物流慢了点。",
+      "sample_type": "normal",
+      "golden_output": "{\"sentiment\": \"中性\", \"reason\": \"用户评价比较客观，既认可了产品外观与描述一致，也指出了物流慢的问题，整体偏中性。\"}"
+    },
+    {
+      "input_id": "case_004",
+      "input_content": "虽然包装有点破损，但产品本身还不错，性价比挺高的。",
+      "sample_type": "hard",
+      "golden_output": "{\"sentiment\": \"中性\", \"reason\": \"用户同时提到了负面因素（包装破损）和正面因素（产品不错、性价比高），综合判断为中性偏正。\"}"
+    },
+    {
+      "input_id": "case_005",
+      "input_content": "无语，说好的三天到货，结果等了一周，东西也不怎么样。",
+      "sample_type": "hard",
+      "golden_output": "{\"sentiment\": \"负面\", \"reason\": \"用户明确表达了不满情绪，对物流时效和产品质量都提出了批评。\"}"
+    }
+  ]
+}

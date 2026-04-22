@@ -1,0 +1,99 @@
+2026-04-08 14:56:29 [INFO] jinlang: 多Agent Prompt自动优化系统启动
+2026-04-08 14:56:29 [INFO] jinlang: 日志文件: output\qa_system_demo\run.log
+2026-04-08 14:56:29 [INFO] jinlang: 任务配置: data/samples/qa_config.json
+2026-04-08 14:56:29 [WARNING] jinlang: 初始Prompt模块不完整: ['few_shot']
+2026-04-08 14:56:29 [INFO] jinlang: 任务ID: qa_system_demo
+2026-04-08 14:56:29 [INFO] jinlang: 任务定义: 根据给定的问题和上下文信息，生成准确、简洁、有依据的回答。...
+2026-04-08 14:56:29 [INFO] jinlang: 输入数据量: 5
+2026-04-08 14:56:29 [INFO] jinlang: 评分维度: 4
+2026-04-08 14:56:29 [INFO] src.scheduler.outer_loop: 初始Prompt版本: v1.0
+2026-04-08 14:56:29 [INFO] src.scheduler.outer_loop: 最大迭代轮数: 10
+2026-04-08 14:56:29 [INFO] src.scheduler.outer_loop: 第 1 轮迭代开始 (版本: v1.0)
+2026-04-08 14:56:29 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v1.0
+2026-04-08 14:56:29 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:56:31 [INFO] src.agents.generator: 生成成功: input_id=qa_001, 耗时=1.8s, 内容长度=17
+2026-04-08 14:56:31 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:56:41 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:56:42 [INFO] src.agents.generator: 生成成功: input_id=qa_002, 耗时=1.5s, 内容长度=4
+2026-04-08 14:56:42 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:56:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:56:53 [INFO] src.agents.generator: 生成成功: input_id=qa_003, 耗时=1.7s, 内容长度=25
+2026-04-08 14:56:53 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:57:00 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:57:01 [INFO] src.agents.generator: 生成成功: input_id=qa_004, 耗时=1.7s, 内容长度=28
+2026-04-08 14:57:02 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:57:11 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:57:13 [INFO] src.agents.generator: 生成成功: input_id=qa_005, 耗时=1.8s, 内容长度=25
+2026-04-08 14:57:13 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:57:20 [INFO] src.scheduler.outer_loop: 第1轮聚合完成，最优候选: v1.0
+2026-04-08 14:57:20 [INFO] src.scheduler.outer_loop: 第 1 轮快照已保存: output\qa_system_demo\rounds/round_1_summary.json
+2026-04-08 14:57:20 [INFO] src.scheduler.outer_loop:   候选Prompt: v1.0
+2026-04-08 14:57:20 [INFO] src.scheduler.outer_loop: 第 2 轮迭代开始 (版本: v2.0)
+2026-04-08 14:57:20 [INFO] src.scheduler.outer_loop: 调用Agent C生成候选Prompt...
+2026-04-08 14:57:20 [INFO] src.agents.optimizer: Agent C prompt 总长度: 1739 字符
+2026-04-08 14:57:20 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:58:00 [INFO] src.agents.optimizer: 优化完成，生成 3/3 个有效候选
+2026-04-08 14:58:00 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v2.1
+2026-04-08 14:58:00 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:58:02 [INFO] src.agents.generator: 生成成功: input_id=qa_001, 耗时=1.9s, 内容长度=17
+2026-04-08 14:58:02 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:58:11 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:58:13 [INFO] src.agents.generator: 生成成功: input_id=qa_002, 耗时=1.9s, 内容长度=13
+2026-04-08 14:58:13 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:58:20 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:58:21 [INFO] src.agents.generator: 生成成功: input_id=qa_003, 耗时=1.7s, 内容长度=25
+2026-04-08 14:58:22 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:58:29 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:58:30 [INFO] src.agents.generator: 生成成功: input_id=qa_004, 耗时=1.5s, 内容长度=28
+2026-04-08 14:58:30 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:58:41 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:58:42 [INFO] src.agents.generator: 生成成功: input_id=qa_005, 耗时=1.7s, 内容长度=31
+2026-04-08 14:58:42 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:58:50 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v2.2
+2026-04-08 14:58:50 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:58:51 [INFO] src.agents.generator: 生成成功: input_id=qa_001, 耗时=1.6s, 内容长度=6
+2026-04-08 14:58:51 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:59:03 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:59:04 [INFO] src.agents.generator: 生成成功: input_id=qa_002, 耗时=1.6s, 内容长度=9
+2026-04-08 14:59:04 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:59:14 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:59:16 [INFO] src.agents.generator: 生成成功: input_id=qa_003, 耗时=1.4s, 内容长度=25
+2026-04-08 14:59:16 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:59:23 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:59:25 [INFO] src.agents.generator: 生成成功: input_id=qa_004, 耗时=2.0s, 内容长度=28
+2026-04-08 14:59:25 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:59:35 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:59:36 [INFO] src.agents.generator: 生成成功: input_id=qa_005, 耗时=1.5s, 内容长度=11
+2026-04-08 14:59:37 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:59:47 [INFO] src.scheduler.outer_loop: 内循环: 测试候选 v2.3
+2026-04-08 14:59:47 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:59:48 [INFO] src.agents.generator: 生成成功: input_id=qa_001, 耗时=1.4s, 内容长度=17
+2026-04-08 14:59:48 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:59:58 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 14:59:59 [INFO] src.agents.generator: 生成成功: input_id=qa_002, 耗时=1.5s, 内容长度=13
+2026-04-08 14:59:59 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 15:00:06 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 15:00:09 [INFO] src.agents.generator: 生成成功: input_id=qa_003, 耗时=3.1s, 内容长度=25
+2026-04-08 15:00:09 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 15:00:17 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 15:00:19 [INFO] src.agents.generator: 生成成功: input_id=qa_004, 耗时=1.9s, 内容长度=28
+2026-04-08 15:00:19 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 15:00:30 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 15:00:31 [INFO] src.agents.generator: 生成成功: input_id=qa_005, 耗时=2.0s, 内容长度=27
+2026-04-08 15:00:32 [INFO] httpx: HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-08 15:00:37 [INFO] src.scheduler.outer_loop: 第2轮聚合完成，最优候选: v2.1
+2026-04-08 15:00:38 [INFO] src.scheduler.outer_loop: 第 2 轮快照已保存: output\qa_system_demo\rounds/round_2_summary.json
+2026-04-08 15:00:38 [INFO] src.scheduler.outer_loop:   候选Prompt: v2.1, v2.2, v2.3
+2026-04-08 15:00:38 [INFO] src.scheduler.outer_loop: 
+迭代终止，原因: target_score_reached
+2026-04-08 15:00:38 [INFO] src.scheduler.outer_loop: 优化报告已保存: output\qa_system_demo\optimization_report.json
+2026-04-08 15:00:38 [INFO] src.scheduler.outer_loop: 最优Prompt已保存: output\qa_system_demo\best_prompt.txt
+2026-04-08 15:00:38 [INFO] src.scheduler.outer_loop: 详细迭代日志已保存: output\qa_system_demo\iteration_detail.log
+2026-04-08 15:00:38 [INFO] src.scheduler.outer_loop: 优化完成，结果目录: output\qa_system_demo
+2026-04-08 15:00:38 [INFO] jinlang: 
+============================================================
+2026-04-08 15:00:38 [INFO] jinlang: 最终优化结果:
+2026-04-08 15:00:38 [INFO] jinlang:   最优版本: v2.1
+2026-04-08 15:00:38 [INFO] jinlang:   最优分数: 96.43
+2026-04-08 15:00:38 [INFO] jinlang:   总迭代数: 2
+2026-04-08 15:00:38 [INFO] jinlang:   停止原因: target_score_reached

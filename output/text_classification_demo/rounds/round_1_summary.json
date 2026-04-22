@@ -1,0 +1,25 @@
+{
+  "round": 1,
+  "prompt_version": "v1.0",
+  "weighted_avg_score": 80.5,
+  "best_candidate_id": "v1.0",
+  "candidate_scores": {
+    "v1.0": 80.5
+  },
+  "candidate_score_variance": {
+    "v1.0": 496.86
+  },
+  "candidate_boundary_pass_rate": {
+    "v1.0": 60.0
+  },
+  "generation_exception_rate": 0.0,
+  "evaluation_exception_rate": 0.0,
+  "candidates": [
+    {
+      "version": "v1.0",
+      "prompt_file": "rounds/v1.0/prompt.json",
+      "is_best": true
+    }
+  ],
+  "optimizer": {}
+}

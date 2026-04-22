@@ -1,0 +1,20 @@
+[
+  {
+    "round": 4,
+    "rejected_candidate": "v4.1",
+    "rejected_score": 74.08,
+    "global_best_version": "v3.1",
+    "global_best_score": 74.69,
+    "global_best_round": 3,
+    "consecutive_rollback": 1
+  },
+  {
+    "round": 5,
+    "rejected_candidate": "v5.2",
+    "rejected_score": 73.35,
+    "global_best_version": "v3.1",
+    "global_best_score": 74.69,
+    "global_best_round": 3,
+    "consecutive_rollback": 2
+  }
+]

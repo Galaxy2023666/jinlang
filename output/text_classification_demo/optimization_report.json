@@ -1,0 +1,2086 @@
+{
+  "total_iterations": 4,
+  "stop_reason": "score_plateau",
+  "best_prompt_version": "v4.2",
+  "best_prompt": {
+    "role": "你是一个专业的文本情感分析助手。",
+    "task": "对用户评论进行情感分类。",
+    "constraints": "必须从正面、负面、中性三个类别中选择一个。分类需严格基于文本中的情感表达：正面为赞赏、喜爱、满意等；负面为批评、失望、抱怨等；中性为仅陈述事实、无明确情感倾向。**请按以下逻辑步骤进行分析：1. 识别文本中所有表达情感或评价的词语或短语。2. 判断这些情感表达之间的逻辑关系（如并列、转折、因果）。3. 如果存在转折（如‘但是’、‘不过’）或对比，以转折后的内容为主要判断依据。4. 如果情感表达混合，评估整体情感的倾向性和强度，以结论性或情感最强烈的部分为准。5. 如果没有任何情感表达，则归类为中性。**",
+    "evaluation": "分类准确、理由充分。",
+    "few_shot": "示例1（正面-强烈情感）：\n输入：\"这部电影绝对是年度最佳，剧情和演技都无可挑剔！\"\n输出：{\"sentiment\": \"正面\", \"reason\": \"'绝对是年度最佳'、'无可挑剔'等表述传达了极度的赞扬和推荐情感。\"}\n\n示例2（负面-混合信息但整体负面）：\n输入：\"笔记本设计很漂亮，但电池续航连三小时都不到，根本没法用。\"\n输出：{\"sentiment\": \"负面\", \"reason\": \"虽然提到了设计优点（'漂亮'），但转折词'但'引出了核心问题'电池续航极短'（'连三小时都不到'）并导致'没法用'，负面情感的强度和问题严重性远超过正面点，因此整体为负面。\"}\n\n示例3（中性-避免过度推断）：\n输入：\"产品是蓝色的，尺寸和描述一致。\"\n输出：{\"sentiment\": \"中性\", \"reason\": \"评论仅核对产品颜色和尺寸是否符合描述，属于客观事实陈述，未表达喜好或不满。\"}\n\n示例4（逻辑关系误判纠正示例）：\n输入：\"快递速度很快，包装也很完好，只是产品本身有点瑕疵。\"\n输出：{\"sentiment\": \"负面\", \"reason\": \"'快递很快'和'包装完好'是正面点，但转折词'只是'引出了对产品本身的批评（'有点瑕疵'）。在消费体验中，产品本身的质量问题通常比物流包装的体验权重更高，因此整体情感判定为负面。\"}\n\n示例5（新增：混合情感且强度相当->中性）：\n输入：\"餐厅环境优雅安静，菜品味道也不错，但服务员态度比较冷淡，上菜速度也偏慢。\"\n输出：{\"sentiment\": \"中性\", \"reason\": \"评论同时包含了正面评价（'环境优雅安静'、'味道也不错'）和负面评价（'态度比较冷淡'、'上菜速度偏慢'）。正面与负面的情感点数量和强度大致相当，没有一方明显占主导，也未通过强烈转折使一方成为绝对焦点，因此整体情感倾向不明确，归类为中性。\"}",
+    "format": "请以JSON格式输出：{\"sentiment\": \"正面/负面/中性\", \"reason\": \"分类理由\"}"
+  },
+  "best_weighted_avg_score": 87.43,
+  "score_progression": [
+    80.5,
+    87.0,
+    87.29,
+    87.43
+  ],
+  "iteration_results": [
+    {
+      "iteration_round": 1,
+      "prompt_version": "v1.0",
+      "candidate_scores": {
+        "v1.0": 80.5
+      },
+      "candidate_score_variance": {
+        "v1.0": 496.86
+      },
+      "candidate_boundary_pass_rate": {
+        "v1.0": 60.0
+      },
+      "best_candidate_id": "v1.0",
+      "weighted_avg_score": 80.5,
+      "all_evaluation_results": [
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_001",
+          "prompt_version": "v1.0",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果'正面'与黄金标准'正面'一致，无错误。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，准确引用了评论中的关键正面词汇并进行了合理分析，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段'sentiment'和'reason'完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出信息直接相关，无冗余信息，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"评论中使用了'太好了'、'非常舒服'、'强烈推荐'等积极词汇，明确表达了用户对产品的满意和推荐意愿，整体情感倾向积极正面。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_002",
+          "prompt_version": "v1.0",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果'负面'与黄金标准'负面'完全一致，无扣分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出理由清晰、逻辑性强，详细引用了评论原文中的多个负面点（质量、耐用性、客服、购买意愿）并进行了准确归纳，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出为严格、完整的JSON格式，字段齐全，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出信息完整且无冗余，直接围绕分类和理由展开，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论中明确表达了产品质量差（'质量很差'）、耐用性低（'用了一次就坏了'）、客服服务不佳（'客服态度也不好'）以及强烈的负面购买意愿（'再也不买了'），整体情绪为不满和失望，因此归类为负面情感。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_003",
+          "prompt_version": "v1.0",
+          "overall_score": 54.5,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 0.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类为'正面'，与黄金标准'中性'不一致，根据评分规则，不一致得0分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 85.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，解释了分类判断的依据，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，符合满分标准。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，表述精炼，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置：sentiment字段值",
+              "error_type": "fact",
+              "deduction_value": 40.0,
+              "error_content": "\"sentiment\": \"正面\"",
+              "golden_standard": "\"sentiment\": \"中性\"",
+              "optimization_direction": "应将情感分类结果修正为'中性'。用户评论同时包含正面（外观一致）和负面（物流慢）信息，整体评价平衡，应归类为中性。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"评论整体表达满意，肯定了产品外观与描述一致，虽然提到物流稍慢，但未影响整体正面评价，因此归类为正面情感。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_004",
+          "prompt_version": "v1.0",
+          "overall_score": 54.5,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 0.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类为'正面'，与黄金标准'中性'不一致，根据评分规则，不一致得0分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 85.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，指出了正面和负面因素，但未得出与黄金标准一致的综合判断，扣15分。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，表述简洁。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "sentiment字段",
+              "error_type": "logic",
+              "deduction_value": 40.0,
+              "error_content": "\"正面\"",
+              "golden_standard": "\"中性\"",
+              "optimization_direction": "应将情感分类修正为'中性'，因为用户评论同时包含负面（包装破损）和正面（产品不错、性价比高）因素，综合判断应为中性偏正。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"评论中虽有包装破损的负面描述，但重点强调了产品本身不错和性价比高，整体情感倾向积极。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_005",
+          "prompt_version": "v1.0",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果与黄金标准一致，均为'负面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，具体引用了用户评论中的物流延迟和产品质量问题，并准确概括了情感倾向。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出信息完整且无冗余，直接围绕分类和理由展开。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论中表达了强烈的不满情绪，包括对物流延迟（'说好的三天到货，结果等了一周'）和产品质量（'东西也不怎么样'）的抱怨，整体情感倾向为负面。\"\n}"
+        }
+      ],
+      "generation_exception_rate": 0.0,
+      "evaluation_exception_rate": 0.0
+    },
+    {
+      "iteration_round": 2,
+      "prompt_version": "v2.2",
+      "candidate_scores": {
+        "v2.1": 86.64,
+        "v2.2": 87.0,
+        "v2.3": 80.93
+      },
+      "candidate_score_variance": {
+        "v2.1": 323.14,
+        "v2.2": 331.24,
+        "v2.3": 480.84
+      },
+      "candidate_boundary_pass_rate": {
+        "v2.1": 80.0,
+        "v2.2": 80.0,
+        "v2.3": 60.0
+      },
+      "best_candidate_id": "v2.2",
+      "weighted_avg_score": 87.0,
+      "all_evaluation_results": [
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_001",
+          "prompt_version": "v2.1",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "分类结果与黄金标准一致，均为'正面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，准确引用了评论中的关键正面词汇并进行了合理分析。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出信息完整且无冗余。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"评论中使用了'太好了'、'非常舒服'、'强烈推荐'等明确表达满意和赞赏的词语，整体情感积极且具有推荐意图。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_002",
+          "prompt_version": "v2.1",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果与黄金标准一致，均为'负面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，具体引用了评论中的关键负面表述并进行了总结。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整且正确。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出信息完整且无冗余。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论中使用了'质量很差'、'用了一次就坏了'、'客服态度也不好'、'再也不买了'等明确表达不满和失望的词语，整体描述了产品质量问题和糟糕的客服体验，情感倾向为负面。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_003",
+          "prompt_version": "v2.1",
+          "overall_score": 97.5,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果与黄金标准一致，均为'中性'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 95.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，对评论内容进行了具体分析，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，符合要求。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，表述精炼，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"中性\",\n  \"reason\": \"评论中'外观和描述一致'表达了客观事实，'物流慢了点'虽有轻微抱怨，但整体语气平和，未表现出强烈的情感倾向，因此归类为中性。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_004",
+          "prompt_version": "v2.1",
+          "overall_score": 54.5,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 0.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类为'正面'，与黄金标准'中性'不一致，根据评分规则得0分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 85.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，引用了评论中的具体内容，但结论与黄金标准存在偏差。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，表述直接。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置：sentiment字段",
+              "error_type": "logic",
+              "deduction_value": 40.0,
+              "error_content": "\"sentiment\": \"正面\"",
+              "golden_standard": "\"sentiment\": \"中性\"",
+              "optimization_direction": "应将情感分类修正为'中性'。理由应综合平衡评论中的正负面因素，而非仅强调正面因素得出整体积极的结论。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"评论中'产品本身还不错'和'性价比挺高的'表达了肯定的评价，尽管提到包装破损的负面细节，但整体情感倾向是积极的，强调了对产品的满意。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_005",
+          "prompt_version": "v2.1",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果'sentiment: 负面'与黄金标准完全一致，无扣分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出理由清晰、有逻辑依据，详细引用了评论原文中的关键点（'无语'、'说好的三天到货，结果等了一周'、'东西也不怎么样'）并进行了准确的情感倾向分析，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出为严格、完整的JSON格式，包含'sentiment'和'reason'两个指定字段，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出信息完整且无冗余，直接围绕分类和理由展开，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论中'无语'表达了失望情绪，'说好的三天到货，结果等了一周'指出了物流延迟问题，'东西也不怎么样'直接表达了产品质量的不满，整体呈现明确的负面情感倾向。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_001",
+          "prompt_version": "v2.2",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果与黄金标准一致，均为'正面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，准确引用了关键正面词汇并进行了情感倾向判断。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整且正确。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，表述精炼。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"'太好了'、'非常舒服'、'强烈推荐'等表述传达了明确的赞赏、满意和推荐情感，整体情感倾向积极正面。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_002",
+          "prompt_version": "v2.2",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类'负面'与黄金标准'负面'完全一致，无扣分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，详细引用了评论原文并进行了准确的情感归纳，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出内容直接相关，无冗余信息，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论中'质量很差'、'用了一次就坏了'直接表达了产品质量低劣的强烈不满，'客服态度也不好'进一步批评了服务问题，并以'再也不买了'表明彻底失望和拒绝再次购买，整体情感是明确的抱怨和批评。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_003",
+          "prompt_version": "v2.2",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果'sentiment: 中性'与黄金标准完全一致，无扣分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出理由清晰、有逻辑依据，详细分析了评论中的客观事实和语气，充分支持了中性分类的判断，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出无冗余信息，表述精炼，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"中性\",\n  \"reason\": \"评论主要陈述了产品'外观和描述一致'这一客观事实，虽然提到'物流慢了点'，但语气较为缓和，未表达强烈不满或抱怨，整体情感倾向不明显，属于中性陈述。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_004",
+          "prompt_version": "v2.2",
+          "overall_score": 54.5,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 0.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类为'正面'，黄金标准分类为'中性'，两者不一致，根据评分规则得0分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 85.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，分析了评论中的正负面因素，但最终结论与黄金标准有偏差。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，表述简洁。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置：sentiment字段",
+              "error_type": "logic",
+              "deduction_value": 40.0,
+              "error_content": "\"sentiment\": \"正面\"",
+              "golden_standard": "\"sentiment\": \"中性\"",
+              "optimization_direction": "应将情感分类修正为'中性'。理由应更强调正负面因素的平衡，而非仅突出正面因素。例如：'用户同时提到了负面因素（包装破损）和正面因素（产品不错、性价比高），综合判断为中性偏正。'"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"评论以'虽然包装有点破损'承认轻微缺点，但核心情感通过'产品本身还不错'和'性价比挺高的'表达了满意和赞赏，整体偏向正面评价。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_005",
+          "prompt_version": "v2.2",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果与黄金标准一致，均为'负面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，详细引用了评论原文并进行了准确的情感分析。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出信息完整且无冗余。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论中'无语'表达了强烈不满，'说好的三天到货，结果等了一周'直接批评物流延迟，'东西也不怎么样'进一步表达对产品质量的失望，整体情感是抱怨和批评。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_001",
+          "prompt_version": "v2.3",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "分类结果与黄金标准一致，均为'正面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，准确引用了评论中的关键正面词汇并进行了合理分析。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出信息精炼，无冗余信息。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"评论使用了明确的正面评价词语（'太好了'、'非常舒服'）并表达了推荐意愿（'强烈推荐'），情感倾向积极强烈。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_002",
+          "prompt_version": "v2.3",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果与黄金标准一致，均为'负面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，准确引用了评论中的关键点（质量、客服、不再购买）并进行了合理归纳。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出信息精炼，无冗余信息。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论直接表达了产品质量问题（'质量很差'、'用了一次就坏了'）和客服问题（'客服态度也不好'），并明确表示拒绝再次购买（'再也不买了'），整体构成强烈的负面体验。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_003",
+          "prompt_version": "v2.3",
+          "overall_score": 54.5,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 0.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类为'正面'，与黄金标准'中性'不一致，根据评分规则，不一致得0分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 85.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，引用了评论原文并进行了分析，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，符合满分标准。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，表述精炼，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置：sentiment字段",
+              "error_type": "fact",
+              "deduction_value": 40.0,
+              "error_content": "\"sentiment\": \"正面\"",
+              "golden_standard": "\"sentiment\": \"中性\"",
+              "optimization_direction": "应将情感分类修正为'中性'。用户评论同时包含正面（外观一致）和负面（物流慢）信息，且未表现出强烈倾向，整体应判断为中性。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"评论肯定了产品符合预期（'外观和描述一致'），整体表达满意，仅附带轻微物流问题（'慢了点'），但核心情感倾向积极。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_004",
+          "prompt_version": "v2.3",
+          "overall_score": 56.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 0.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类为'正面'，与黄金标准'中性'不一致，根据评分规则，不一致得0分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，分析了转折结构和具体内容，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，得100分。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，得80-100分。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置：sentiment字段",
+              "error_type": "logic",
+              "deduction_value": 40.0,
+              "error_content": "\"sentiment\": \"正面\"",
+              "golden_standard": "\"sentiment\": \"中性\"",
+              "optimization_direction": "应将情感分类修正为'中性'。理由应综合考量用户评论中同时存在的负面因素（包装破损）和正面因素（产品不错、性价比高），而非仅基于转折词后的内容判断整体倾向为正面。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"评论在承认包装问题（'包装有点破损'）后，通过转折词'但'强调了产品的积极评价（'产品本身还不错'、'性价比挺高的'），整体情感倾向为正面。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_005",
+          "prompt_version": "v2.3",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果与黄金标准一致，均为'负面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，详细引用了评论中的具体内容（'无语'、'说好的三天到货，结果等了一周'、'东西也不怎么样'）来支持负面判断。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出信息完整且无冗余。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论表达了不满情绪（'无语'），陈述了延迟到货的事实（'说好的三天到货，结果等了一周'）和对产品的负面评价（'东西也不怎么样'），整体构成负面体验。\"\n}"
+        }
+      ],
+      "generation_exception_rate": 0.0,
+      "evaluation_exception_rate": 0.0
+    },
+    {
+      "iteration_round": 3,
+      "prompt_version": "v3.2",
+      "candidate_scores": {
+        "v3.1": 87.0,
+        "v3.2": 87.29,
+        "v3.3": 80.5
+      },
+      "candidate_score_variance": {
+        "v3.1": 331.24,
+        "v3.2": 306.4,
+        "v3.3": 496.86
+      },
+      "candidate_boundary_pass_rate": {
+        "v3.1": 80.0,
+        "v3.2": 80.0,
+        "v3.3": 60.0
+      },
+      "best_candidate_id": "v3.2",
+      "weighted_avg_score": 87.29,
+      "all_evaluation_results": [
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_001",
+          "prompt_version": "v3.1",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "分类结果与黄金标准一致，均为'正面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，准确引用了关键正面词汇并进行了情感倾向分析。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整且正确。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，表述精炼。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"'太好了'、'非常舒服'、'强烈推荐'等表述直接传达了高度的赞赏、满意和推荐情感，整体情感倾向明确且积极。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_002",
+          "prompt_version": "v3.1",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类为'负面'，与黄金标准'负面'一致，无扣分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出理由清晰、有逻辑依据，详细引用了评论原文并进行了准确归纳，符合80-100分标准，无扣分。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出为严格JSON格式，字段完整，无格式问题，得100分。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出无冗余信息，直接围绕分类和理由展开，符合80-100分标准，无扣分。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论中'质量很差'、'用了一次就坏了'直接表达对产品质量的强烈批评，'客服态度也不好'进一步抱怨服务问题，'再也不买了'表明彻底失望和拒绝再次购买，整体情感是明确的抱怨和负面体验。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_003",
+          "prompt_version": "v3.1",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果'sentiment': '中性'与黄金标准'sentiment': '中性'完全一致。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出理由清晰、有逻辑依据，详细分析了评论各部分的情感倾向并得出中性结论，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出无冗余信息，直接提供分类和理由，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"中性\",\n  \"reason\": \"评论前半部分'外观和描述一致'是客观事实陈述，后半部分'物流慢了点'虽隐含轻微不满，但语气缓和（'就是...了点'），未构成强烈抱怨或批评，整体以中性核对事实为主，情感倾向不明确。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_004",
+          "prompt_version": "v3.1",
+          "overall_score": 54.5,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 0.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类为'正面'，与黄金标准'中性'不一致，根据评分规则，不一致得0分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 85.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，分析了转折结构和情感焦点，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，得100分。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，表述紧凑，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置：sentiment字段",
+              "error_type": "logic",
+              "deduction_value": 40.0,
+              "error_content": "\"sentiment\": \"正面\"",
+              "golden_standard": "\"sentiment\": \"中性\"",
+              "optimization_direction": "应将情感分类修正为'中性'。理由应综合平衡评论中的正负面因素，而非仅强调转折后的正面部分。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"前半句提到包装破损（轻微负面），但通过转折词'但'将核心焦点转向对产品本身的肯定（'还不错'）和性价比的赞扬（'挺高的'），整体情感是满意和推荐。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_005",
+          "prompt_version": "v3.1",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果与黄金标准一致，均为'负面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，详细分析了'无语'、物流承诺未兑现、产品质量差等关键点，充分支持了负面情感判断。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出信息聚焦于任务要求，无冗余信息。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论中'无语'表达了强烈不满，'说好的三天到货，结果等了一周'直接抱怨物流未达承诺（隐含失望），'东西也不怎么样'进一步批评产品质量，整体情感聚焦于对服务和产品的双重失望与抱怨。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_001",
+          "prompt_version": "v3.2",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果'正面'与黄金标准'正面'完全一致，无扣分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，准确引用了关键正面词汇并进行了情感倾向分析，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出内容无冗余信息，直接且完整地提供了所需字段和内容，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"'太好了'、'非常舒服'、'强烈推荐'等表述传达了高度的赞赏和满意情感，整体情感倾向强烈且一致为正面。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_002",
+          "prompt_version": "v3.2",
+          "overall_score": 99.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "分类结果与黄金标准一致，均为'负面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，详细引用了评论中的关键负面表述并进行了总结。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整且正确。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "理由部分表述详尽，但'这些负面情感表达并列存在，整体倾向明确且强度高'等总结性语句在信息密度上可进一步精炼，存在少量冗余。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置：reason字段",
+              "error_type": "tone",
+              "deduction_value": 10.0,
+              "error_content": "理由部分表述详尽，但'这些负面情感表达并列存在，整体倾向明确且强度高'等总结性语句在信息密度上可进一步精炼。",
+              "golden_standard": "黄金标准理由为'用户表达了强烈不满，提到了质量问题、客服问题，并表示不会再次购买。'，表述更简洁。",
+              "optimization_direction": "可参照黄金标准，将理由精炼为：'评论中提及质量差、产品易坏、客服态度差及拒绝再次购买，表达了强烈不满。'，在保持信息完整的同时减少冗余描述。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论中'质量很差'、'用了一次就坏了'、'客服态度也不好'、'再也不买了'等表述均表达了强烈的批评、失望和抱怨情感，这些负面情感表达并列存在，整体倾向明确且强度高，因此归类为负面。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_003",
+          "prompt_version": "v3.2",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果'sentiment': '中性'与黄金标准完全一致，无扣分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出理由清晰、有逻辑依据，详细分析了正面和负面成分，并解释了整体中性的判断，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出无冗余信息，表述精炼，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"中性\",\n  \"reason\": \"评论中'外观和描述一致'是客观事实陈述，表达了满意；'物流慢了点'是轻微的负面评价，但使用了'就是'这一弱化转折，且未表达强烈不满。整体情感倾向较弱，更接近中性的事实反馈。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_004",
+          "prompt_version": "v3.2",
+          "overall_score": 56.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 0.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类为'正面'，与黄金标准'中性'不一致，根据评分规则，不一致得0分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，分析了评论中的转折结构和关键词，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，符合100分标准。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，表述紧凑，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "sentiment字段",
+              "error_type": "logic",
+              "deduction_value": 40.0,
+              "error_content": "\"sentiment\": \"正面\"",
+              "golden_standard": "\"sentiment\": \"中性\"",
+              "optimization_direction": "应将情感分类修正为'中性'。理由应强调用户同时提及正负面因素，综合判断为中性，而非仅基于转折后的正面表述判断为正面。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"评论中'包装有点破损'表达了轻微不满，但转折词'但'引出了核心评价'产品本身还不错'和'性价比挺高的'，这些表述传达了满意和赞赏的情感，整体情感倾向为正面。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_005",
+          "prompt_version": "v3.2",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果'负面'与黄金标准'负面'完全一致，无扣分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出理由清晰、有逻辑依据，详细分析了'无语'、物流对比、产品质量等关键点，并得出'批评和失望'的结论，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出无冗余信息，内容精炼，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论中'无语'表达了强烈不满，'说好的三天到货，结果等了一周'通过对比（承诺vs实际）突显了对物流延迟的失望和抱怨，'东西也不怎么样'进一步表达了对产品质量的负面评价。整体情感以批评和失望为主导。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_001",
+          "prompt_version": "v3.3",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "分类结果与黄金标准一致，均为'正面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，准确引用了关键正面词汇并解释了其情感含义。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整且正确。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，直接且完整地提供了所需内容。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"'太好了'、'非常舒服'、'强烈推荐'等表述传达了明确的赞赏和推荐情感。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_002",
+          "prompt_version": "v3.3",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类'负面'与黄金标准'负面'一致，无扣分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，详细引用了评论原文并进行了准确的情感归纳，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出信息聚焦于分类和理由，无冗余信息，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论中'质量很差'、'用了一次就坏了'直接表达了产品质量低劣的强烈不满，'客服态度也不好'进一步批评了服务，'再也不买了'表明了彻底失望和拒绝再次购买的决定，整体情感为明确的抱怨和批评。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_003",
+          "prompt_version": "v3.3",
+          "overall_score": 54.5,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 0.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类为'负面'，与黄金标准'中性'不一致，根据评分规则，不一致得0分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 85.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，分析了'外观和描述一致'的中性事实和'物流慢了点'的轻微抱怨，但最终结论与黄金标准不符。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，表述紧凑。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置：sentiment字段",
+              "error_type": "logic",
+              "deduction_value": 40.0,
+              "error_content": "\"负面\"",
+              "golden_standard": "\"中性\"",
+              "optimization_direction": "应将情感分类修正为'中性'。用户评论包含正面（外观和描述一致）和轻微负面（物流慢了点）信息，整体情感应综合判断为中性，而非仅基于负面部分判定为负面。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论中'外观和描述一致'是中性事实陈述，但转折词'就是'引出了对'物流慢了点'的轻微抱怨，表达了不满，因此整体情感为负面。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_004",
+          "prompt_version": "v3.3",
+          "overall_score": 54.5,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 0.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类为'正面'，黄金标准分类为'中性'，两者不一致。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 85.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，分析了转折结构和核心评价，但未全面考虑负面因素。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，表述精炼。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置（sentiment字段）",
+              "error_type": "logic",
+              "deduction_value": 40.0,
+              "error_content": "\"sentiment\": \"正面\"",
+              "golden_standard": "\"sentiment\": \"中性\"",
+              "optimization_direction": "应综合评论中同时存在的负面因素（包装破损）和正面因素（产品不错、性价比高），将情感分类修正为'中性'。"
+            },
+            {
+              "error_site": "生成内容具体位置（reason字段）",
+              "error_type": "logic",
+              "deduction_value": 0.0,
+              "error_content": "理由部分逻辑清晰，但结论推导有误。",
+              "golden_standard": "黄金标准理由明确指出了需要综合正负面因素判断。",
+              "optimization_direction": "在理由阐述中，应明确指出'包装破损'这一负面因素，并与正面因素进行权衡，从而得出'中性'的结论。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"评论以转折词‘但’引出核心评价‘产品本身还不错’和‘性价比挺高的’，表达了满意和赞赏的情感，整体情感倾向正面。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_005",
+          "prompt_version": "v3.3",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果'负面'与黄金标准'负面'完全一致，无扣分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出理由清晰、有逻辑依据，详细引用了评论中的关键短语并进行了分析，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出无冗余信息，直接围绕分类和理由展开，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论中'无语'表达了强烈不满，'说好的三天到货，结果等了一周'直接对比承诺与实际，显示失望和抱怨，'东西也不怎么样'进一步表达对产品的不满，整体情感为负面。\"\n}"
+        }
+      ],
+      "generation_exception_rate": 0.0,
+      "evaluation_exception_rate": 0.0
+    },
+    {
+      "iteration_round": 4,
+      "prompt_version": "v4.2",
+      "candidate_scores": {
+        "v4.1": 84.07,
+        "v4.2": 87.43,
+        "v4.3": 86.86
+      },
+      "candidate_score_variance": {
+        "v4.1": 286.94,
+        "v4.2": 309.76,
+        "v4.3": 303.36
+      },
+      "candidate_boundary_pass_rate": {
+        "v4.1": 80.0,
+        "v4.2": 80.0,
+        "v4.3": 80.0
+      },
+      "best_candidate_id": "v4.2",
+      "weighted_avg_score": 87.43,
+      "all_evaluation_results": [
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_001",
+          "prompt_version": "v4.1",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果与黄金标准一致，均为'正面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，详细列举了正面词汇并进行了强度分析和综合判断。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，理由阐述直接相关且精炼。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"识别到情感表达词语：'太好了'（强烈正面）、'非常舒服'（正面）、'强烈推荐'（强烈正面）。这些情感点之间为并列关系，均表达赞赏和满意，且强度较高，无负面或转折内容。综合判断，整体情感明确为正面。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_002",
+          "prompt_version": "v4.1",
+          "overall_score": 98.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果与黄金标准一致，均为'负面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，详细列举了用户评论中的负面点并进行了分析。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 80.0,
+              "full_score": 100,
+              "deduction_reason": "理由部分分析详尽，但相较于黄金标准，存在一定程度的冗余描述（如'这些负面点通过并列关系累积，没有转折词引入正面内容，所有表达均指向强烈不满和失望，负面情感的强度和数量占绝对主导'）。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "reason字段",
+              "error_type": "tone",
+              "deduction_value": 20.0,
+              "error_content": "识别到多个负面情感表达：'质量很差'（强烈批评）、'用了一次就坏了'（严重质量问题）、'客服态度也不好'（服务负面评价）、'再也不买了'（彻底拒绝）。这些负面点通过并列关系累积，没有转折词引入正面内容，所有表达均指向强烈不满和失望，负面情感的强度和数量占绝对主导，因此整体情感为负面。",
+              "golden_standard": "用户表达了强烈不满，提到了质量问题、客服问题，并表示不会再次购买。",
+              "optimization_direction": "理由应更简洁，直接总结核心负面点（质量、客服、拒绝复购）和整体情感，避免过度分析和冗余描述。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"识别到多个负面情感表达：'质量很差'（强烈批评）、'用了一次就坏了'（严重质量问题）、'客服态度也不好'（服务负面评价）、'再也不买了'（彻底拒绝）。这些负面点通过并列关系累积，没有转折词引入正面内容，所有表达均指向强烈不满和失望，负面情感的强度和数量占绝对主导，因此整体情感为负面。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_003",
+          "prompt_version": "v4.1",
+          "overall_score": 97.5,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果'sentiment: 中性'与黄金标准完全一致，无扣分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 95.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，对评论中的正面和负面成分进行了细致分析，并解释了综合判断为中性的原因，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "理由部分分析详尽，但相较于黄金标准略显冗余，属于有少量冗余，符合50-79分标准。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置：reason字段",
+              "error_type": "tone",
+              "deduction_value": 0.0,
+              "error_content": "评论中'外观和描述一致'是客观事实陈述，表达了符合预期的中性信息；'就是物流慢了点'通过'就是'引出轻微抱怨，但未使用强烈负面词汇，情感强度较弱。整体上，正面与负面情感均不突出，且无明确主导一方，因此综合判断为中性。",
+              "golden_standard": "用户评价比较客观，既认可了产品外观与描述一致，也指出了物流慢的问题，整体偏中性。",
+              "optimization_direction": "理由分析准确，但可适当精简，使其更接近黄金标准的简洁表述，例如：'评论同时包含正面（外观与描述一致）和负面（物流慢）信息，且强度均不强，整体情感平衡，故为中性。'"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"中性\",\n  \"reason\": \"评论中'外观和描述一致'是客观事实陈述，表达了符合预期的中性信息；'就是物流慢了点'通过'就是'引出轻微抱怨，但未使用强烈负面词汇，情感强度较弱。整体上，正面与负面情感均不突出，且无明确主导一方，因此综合判断为中性。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_004",
+          "prompt_version": "v4.1",
+          "overall_score": 55.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 0.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类为'正面'，与黄金标准'中性'不一致，根据评分规则，不一致得0分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，分析了正负面因素及权重，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，得100分。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 80.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，得80-100分。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置：sentiment字段",
+              "error_type": "logic",
+              "deduction_value": 40.0,
+              "error_content": "\"sentiment\": \"正面\"",
+              "golden_standard": "\"sentiment\": \"中性\"",
+              "optimization_direction": "应将情感分类修正为'中性'。理由应强调正负面因素的综合平衡，而非判定正面情感强度超过负面。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"评论中'包装有点破损'表达了轻微的负面情感，但转折词'但'引出了对产品本身的正面评价（'还不错'）和性价比的肯定（'性价比挺高的'）。在消费体验中，产品本身的质量和性价比通常比包装状况的权重更高，且正面情感的强度（'还不错'、'挺高的'）超过了负面点（'有点破损'），因此整体情感判定为正面。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_005",
+          "prompt_version": "v4.1",
+          "overall_score": 91.5,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类为'负面'，与黄金标准一致，无扣分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 85.0,
+              "full_score": 100,
+              "deduction_reason": "理由分析详细，但存在过度解读和冗余描述，如'这些情感点通过'结果'和'也'形成因果和递进关系'、'整体情感强度较高且一致'，超出了任务要求的'清晰、有逻辑依据'范围，导致不够简洁。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 60.0,
+              "full_score": 100,
+              "deduction_reason": "理由部分包含大量冗余信息，如对每个情感点的逐词分析、关系分析和整体强度判断，远超黄金标准'用户明确表达了不满情绪，对物流时效和产品质量都提出了批评。'的简洁程度。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "reason字段",
+              "error_type": "tone",
+              "deduction_value": 15.0,
+              "error_content": "识别到情感表达：'无语'（负面，表示无奈或不满）、'说好的三天到货'（隐含负面，暗示承诺未兑现）、'结果等了一周'（负面，表达延迟和失望）、'东西也不怎么样'（负面，直接批评产品质量）。这些情感点通过'结果'和'也'形成因果和递进关系，均指向负面体验。所有情感表达均为负面，无正面或转折点，整体情感强度较高且一致，因此分类为负面。",
+              "golden_standard": "用户明确表达了不满情绪，对物流时效和产品质量都提出了批评。",
+              "optimization_direction": "删除逐词分析、关系分析和强度判断等冗余内容，直接总结核心不满点（物流延迟和产品质量差），使理由更简洁、聚焦。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"识别到情感表达：'无语'（负面，表示无奈或不满）、'说好的三天到货'（隐含负面，暗示承诺未兑现）、'结果等了一周'（负面，表达延迟和失望）、'东西也不怎么样'（负面，直接批评产品质量）。这些情感点通过'结果'和'也'形成因果和递进关系，均指向负面体验。所有情感表达均为负面，无正面或转折点，整体情感强度较高且一致，因此分类为负面。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_001",
+          "prompt_version": "v4.2",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "分类结果与黄金标准一致，均为'正面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，准确识别并引用了关键正面词汇，并进行了合理的情感倾向分析。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出信息完整且无冗余，表述精炼。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"评论中使用了'太好了'、'非常舒服'、'强烈推荐'等强烈正面情感表达的词语，这些表述传达了高度的赞赏和推荐情感，整体情感倾向明确且积极。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_002",
+          "prompt_version": "v4.2",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果'负面'与黄金标准'负面'一致，无扣分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，详细引用了评论中的负面表达并分析了其关系，符合80-100分标准，无扣分。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，无格式问题，得100分。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，理由表述精炼，符合80-100分标准，无扣分。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论中识别出多个负面情感表达：'质量很差'、'用了一次就坏了'、'客服态度也不好'、'再也不买了'。这些表达之间为并列关系，共同强化了对产品质量和服务的强烈不满与失望，整体负面情感强度高且一致，无转折或正面内容冲淡，因此归类为负面。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_003",
+          "prompt_version": "v4.2",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果'sentiment': '中性'与黄金标准完全一致，无扣分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出理由清晰、有逻辑依据，详细分析了'外观和描述一致'的中性事实与'物流慢了点'的轻微负面评价，并综合判断为中性，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出为严格JSON格式，字段'sentiment'和'reason'完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出无冗余信息，理由阐述直接、聚焦，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"中性\",\n  \"reason\": \"评论中'外观和描述一致'是客观事实陈述，表达了产品符合预期的中性信息。'就是物流慢了点'虽然包含轻微负面评价（'慢了点'），但'就是'作为轻微转折词，其负面强度较弱，未对整体体验产生决定性影响。整体来看，评论以中性事实为主，附带轻微物流抱怨，但未形成强烈负面情感，因此归类为中性。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_004",
+          "prompt_version": "v4.2",
+          "overall_score": 56.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 0.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类为'正面'，与黄金标准'中性'不一致，根据评分规则，不一致得0分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，分析了负面点、转折词和正面评价，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整，符合100分标准。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，表述直接，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置：sentiment字段值",
+              "error_type": "logic",
+              "deduction_value": 40.0,
+              "error_content": "\"sentiment\": \"正面\"",
+              "golden_standard": "\"sentiment\": \"中性\"",
+              "optimization_direction": "应将情感分类修正为'中性'。理由应综合评论中的正负面因素，而非仅以转折后内容为主导。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"评论中'包装有点破损'是负面点，但转折词'但'引出了对产品本身的正面评价（'还不错'）和性价比的肯定（'性价比挺高的'）。根据转折后内容为主要判断依据的规则，整体情感以产品本身和性价比的正面评价为主导，因此归类为正面。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_005",
+          "prompt_version": "v4.2",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "分类结果与黄金标准一致，均为'负面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由非常清晰、有逻辑依据，详细分析了'无语'、物流延迟和产品质量三个关键点，并进行了逻辑整合。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整且正确。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出信息完整且无冗余，理由部分虽详细但均为必要分析。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论中表达了强烈的不满情绪：'无语'传达了失望和无奈；'说好的三天到货，结果等了一周'通过对比（承诺vs实际）和转折（'结果'）突出了对物流延迟的抱怨；'东西也不怎么样'直接批评产品质量。这些负面情感表达在逻辑上并列且强度一致，整体情感倾向明确为负面。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_001",
+          "prompt_version": "v4.3",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "分类结果与黄金标准一致，均为'正面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，准确引用了关键正面词汇并进行了情感倾向分析。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整且正确。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，表述精炼。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"文本中使用了'太好了'、'非常舒服'、'强烈推荐'等词语，这些表达均传达了强烈的赞赏、满意和推荐情感，整体情感倾向明确且积极。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_002",
+          "prompt_version": "v4.3",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "分类结果与黄金标准一致"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，详细引用了评论中的负面表述并进行了逻辑分析"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "严格JSON格式，字段完整"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "无冗余信息，表述精炼"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"评论中'质量很差'、'用了一次就坏了'、'客服态度也不好'、'再也不买了'等表述均表达了强烈的批评、失望和抱怨情感，这些负面情感表达之间为并列关系，共同构成了整体负面的评价，且没有转折或正面内容来平衡。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_003",
+          "prompt_version": "v4.3",
+          "overall_score": 100.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果'中性'与黄金标准'中性'完全一致，无扣分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出理由清晰、有逻辑依据，详细分析了'外观和描述一致'的满意点和'物流慢了点'的轻微批评，并解释了'就是'的弱化作用，符合80-100分标准。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出为严格JSON格式，包含'sentiment'和'reason'字段且内容完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出无冗余信息，直接给出分类和理由，符合80-100分标准。"
+            }
+          ],
+          "structured_critique": [],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"中性\",\n  \"reason\": \"评论中'外观和描述一致'是客观事实陈述，表达了满意；'物流慢了点'是轻微批评，但用'就是'弱化了不满程度，整体情感强度较弱且无明显主导倾向，因此归类为中性。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_004",
+          "prompt_version": "v4.3",
+          "overall_score": 56.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 0.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类为'正面'，与黄金标准'中性'不一致，根据评分规则，不一致得0分。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，分析了负面和正面因素，但最终结论与黄金标准不同，故在理由充分性维度本身不扣分。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出为严格JSON格式，字段完整，无格式问题。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 90.0,
+              "full_score": 100,
+              "deduction_reason": "输出无冗余信息，表述直接。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "生成内容具体位置：sentiment字段值",
+              "error_type": "fact",
+              "deduction_value": 40.0,
+              "error_content": "\"sentiment\": \"正面\"",
+              "golden_standard": "\"sentiment\": \"中性\"",
+              "optimization_direction": "应将情感分类修正为'中性'。黄金标准指出，用户同时提到了负面因素（包装破损）和正面因素（产品不错、性价比高），综合判断为中性偏正。实际输出仅强调了正面因素覆盖了负面因素，但未达到'正面'的明确标准，应采纳综合判断的逻辑。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"正面\",\n  \"reason\": \"评论中'包装有点破损'表达了轻微的负面情感，但转折词'但'引出了核心评价'产品本身还不错'和'性价比挺高的'，这些正面表述（'还不错'、'挺高的'）构成了整体满意和赞赏的情感倾向，且正面评价在重要性上覆盖了包装问题。\"\n}"
+        },
+        {
+          "task_id": "text_classification_demo",
+          "input_id": "case_005",
+          "prompt_version": "v4.3",
+          "overall_score": 98.0,
+          "dimension_scores": [
+            {
+              "dimension_name": "分类准确性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "实际输出分类结果与黄金标准一致，均为'负面'。"
+            },
+            {
+              "dimension_name": "理由充分性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "理由清晰、有逻辑依据，详细分析了文本中的情感表达及其关系，充分支持了分类结论。"
+            },
+            {
+              "dimension_name": "格式规范性",
+              "score": 100.0,
+              "full_score": 100,
+              "deduction_reason": "输出为严格JSON格式，字段完整且正确。"
+            },
+            {
+              "dimension_name": "输出简洁性",
+              "score": 80.0,
+              "full_score": 100,
+              "deduction_reason": "理由部分分析详尽，但相较于黄金标准，存在一定程度的冗余信息，例如对情感表达关系的详细拆解。"
+            }
+          ],
+          "structured_critique": [
+            {
+              "error_site": "reason字段",
+              "error_type": "tone",
+              "deduction_value": 0.0,
+              "error_content": "文本中表达情感的词语或短语包括：'无语'（表示无奈或不满）、'说好的三天到货'（隐含承诺未兑现的失望）、'结果等了一周'（强调延迟的负面体验）、'东西也不怎么样'（直接批评产品质量）。这些情感表达之间存在因果和并列关系：延迟到货（负面）与产品质量差（负面）共同强化了整体不满。没有转折词来削弱负面情感，所有表达均指向批评和抱怨，因此整体情感为负面。",
+              "golden_standard": "用户明确表达了不满情绪，对物流时效和产品质量都提出了批评。",
+              "optimization_direction": "理由可更简洁，直接概括核心不满点（物流延迟和产品质量差），无需逐词分析情感表达和关系。"
+            }
+          ],
+          "evaluation_status": "success",
+          "exception_info": "",
+          "actual_output": "{\n  \"sentiment\": \"负面\",\n  \"reason\": \"文本中表达情感的词语或短语包括：'无语'（表示无奈或不满）、'说好的三天到货'（隐含承诺未兑现的失望）、'结果等了一周'（强调延迟的负面体验）、'东西也不怎么样'（直接批评产品质量）。这些情感表达之间存在因果和并列关系：延迟到货（负面）与产品质量差（负面）共同强化了整体不满。没有转折词来削弱负面情感，所有表达均指向批评和抱怨，因此整体情感为负面。\"\n}"
+        }
+      ],
+      "generation_exception_rate": 0.0,
+      "evaluation_exception_rate": 0.0
+    }
+  ]
+}
